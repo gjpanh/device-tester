@@ -619,7 +619,7 @@ function updateCard(id, result) {
   badge.className = 'badge ' + cls;
   badge.textContent = statusLabel(result.status);
   val.textContent = statusLabel(result.status);
-  let html = `<div class="row"><span class="k">${t('lblStatus') || 'Trạng thái'}</span><span class="v">${badge.textContent}</span></div>`;
+  let html = `<div class="row"><span class="k">${t('lblStatus') || 'Trạng thái'}</span><span class="v" id="val-${id}">${badge.textContent}</span></div>`;
   if (result.details && Object.keys(result.details).length) {
     for (const [k, v] of Object.entries(result.details)) {
       html += `<div class="row"><span class="k">${escapeHtml(k)}</span><span class="v">${escapeHtml(String(v))}</span></div>`;
