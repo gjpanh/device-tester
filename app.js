@@ -1,7 +1,123 @@
+const LANG = {
+  vi: {
+    pageTitle: 'Device Feature Tester',
+    brand: 'Device Feature Tester',
+    tagline: 'Kiểm tra thiết bị và trình duyệt trên điện thoại và máy tính cũ',
+    lblTotal: 'Tính năng đã test',
+    lblPass: 'Hỗ trợ (PASS)',
+    lblFail: 'Không hỗ trợ (FAIL)',
+    lblWarn: 'Cảnh báo (WARN)',
+    lblProgress: 'Tiến độ',
+    lblChart: 'Thống kê theo nhóm',
+    lblLegend: 'Chú thích trạng thái',
+    lblNote: 'Một số tính năng cần bạn cho phép quyền限 (camera, mic, vị trí, pin...) trước khi hiển thị kết quả chính xác.',
+    lblHistory: 'Lịch sử test (lưu cục bộ)',
+    lblCompare: 'So sánh thiết bị',
+    lblFooter: 'Device Feature Tester • Chạy tĩnh trên GitHub Pages • Không thu thập dữ liệu cá nhân',
+    btnRun: 'Chạy lại toàn bộ test',
+    btnCopy: 'Sao chép JSON',
+    btnDownloadJson: 'Tải JSON',
+    btnDownloadCsv: 'Tải CSV',
+    btnDownloadPdf: 'Tải PDF',
+    btnShare: 'Chia sẻ',
+    btnHistory: 'Lịch sử',
+    btnCloseHistory: '×',
+    btnCompare: 'So sánh các lần test',
+    btnCloseCompare: 'Đóng so sánh',
+    statusPass: 'PASS',
+    statusFail: 'FAIL',
+    statusWarn: 'WARN',
+    statusNs: 'NOT_SUPPORTED',
+    statusPending: 'PENDING',
+    cardScreen: 'Màn hình & thiết bị',
+    cardPerformance: 'Hiệu năng',
+    cardBattery: 'Pin',
+    cardGeolocation: 'Vị trí địa lý',
+    cardMotion: 'Cảm biến chuyển động',
+    cardCamera: 'Camera',
+    cardMicrophone: 'Microphone',
+    cardSpeaker: 'Loa / âm thanh phát',
+    cardVibration: 'Rung (Vibration)',
+    cardConnectivity: 'Kết nối mạng',
+    cardBrowser: 'Trình duyệt',
+    cardStorage: 'Lưu trữ',
+    cardGraphics: 'Đồ họa (WebGL)',
+    cardAudio: 'Web Audio',
+    cardNotifications: 'Thông báo',
+    cardServiceworker: 'Service Worker',
+    cardInput: 'Nhập liệu',
+    cardGamepad: 'Gamepad / tay game',
+    cardPermissions: 'Quyền hạn',
+    cardClipboard: 'Clipboard',
+    valRunning: 'Đang chạy...',
+    historyEmpty: 'Chưa có lịch sử test nào.',
+    historyTitle: 'Lịch sử: ',
+    closeHistoryModal: 'Đóng',
+  },
+  en: {
+    pageTitle: 'Device Feature Tester',
+    brand: 'Device Feature Tester',
+    tagline: 'Test device & browser capabilities on phone and old computer',
+    lblTotal: 'Features tested',
+    lblPass: 'Supported (PASS)',
+    lblFail: 'Not supported (FAIL)',
+    lblWarn: 'Warning (WARN)',
+    lblProgress: 'Progress',
+    lblChart: 'Statistics by group',
+    lblLegend: 'Status legend',
+    lblNote: 'Some features require permission (camera, mic, location, battery...) before showing accurate results.',
+    lblHistory: 'Test history (local storage)',
+    lblCompare: 'Compare devices',
+    lblFooter: 'Device Feature Tester • Runs on GitHub Pages • No personal data collected',
+    btnRun: 'Run all tests',
+    btnCopy: 'Copy JSON',
+    btnDownloadJson: 'Download JSON',
+    btnDownloadCsv: 'Download CSV',
+    btnDownloadPdf: 'Download PDF',
+    btnShare: 'Share',
+    btnHistory: 'History',
+    btnCloseHistory: '×',
+    btnCompare: 'Compare test results',
+    btnCloseCompare: 'Close comparison',
+    statusPass: 'PASS',
+    statusFail: 'FAIL',
+    statusWarn: 'WARN',
+    statusNs: 'NOT_SUPPORTED',
+    statusPending: 'PENDING',
+    cardScreen: 'Screen & device',
+    cardPerformance: 'Performance',
+    cardBattery: 'Battery',
+    cardGeolocation: 'Geolocation',
+    cardMotion: 'Motion sensors',
+    cardCamera: 'Camera',
+    cardMicrophone: 'Microphone',
+    cardSpeaker: 'Speaker / audio output',
+    cardVibration: 'Vibration',
+    cardConnectivity: 'Network',
+    cardBrowser: 'Browser',
+    cardStorage: 'Storage',
+    cardGraphics: 'Graphics (WebGL)',
+    cardAudio: 'Web Audio',
+    cardNotifications: 'Notifications',
+    cardServiceworker: 'Service Worker',
+    cardInput: 'Input',
+    cardGamepad: 'Gamepad',
+    cardPermissions: 'Permissions',
+    cardClipboard: 'Clipboard',
+    valRunning: 'Running...',
+    historyEmpty: 'No test history yet.',
+    historyTitle: 'History: ',
+    closeHistoryModal: 'Close',
+  },
+};
+
 const STATE = {
+  lang: 'vi',
+  theme: 'dark',
   results: [],
   running: false,
   history: [],
+  chart: null,
 };
 
 const CARD_ORDER = [
@@ -11,9 +127,55 @@ const CARD_ORDER = [
   'input', 'gamepad', 'permissions', 'clipboard',
 ];
 
+const TEST_TITLES = {
+  vi: {
+    screen: 'Màn hình & thiết bị',
+    performance: 'Hiệu năng',
+    battery: 'Pin',
+    geolocation: 'Vị trí địa lý',
+    motion: 'Cảm biến chuyển động',
+    camera: 'Camera',
+    microphone: 'Microphone',
+    speaker: 'Loa / âm thanh phát',
+    vibration: 'Rung (Vibration)',
+    connectivity: 'Kết nối mạng',
+    browser: 'Trình duyệt',
+    storage: 'Lưu trữ',
+    graphics: 'Đồ họa (WebGL)',
+    audio: 'Web Audio',
+    notifications: 'Thông báo',
+    serviceworker: 'Service Worker',
+    input: 'Nhập liệu',
+    gamepad: 'Gamepad / tay game',
+    permissions: 'Quyền hạn',
+    clipboard: 'Clipboard',
+  },
+  en: {
+    screen: 'Screen & device',
+    performance: 'Performance',
+    battery: 'Battery',
+    geolocation: 'Geolocation',
+    motion: 'Motion sensors',
+    camera: 'Camera',
+    microphone: 'Microphone',
+    speaker: 'Speaker / audio output',
+    vibration: 'Vibration',
+    connectivity: 'Network',
+    browser: 'Browser',
+    storage: 'Storage',
+    graphics: 'Graphics (WebGL)',
+    audio: 'Web Audio',
+    notifications: 'Notifications',
+    serviceworker: 'Service Worker',
+    input: 'Input',
+    gamepad: 'Gamepad',
+    permissions: 'Permissions',
+    clipboard: 'Clipboard',
+  },
+};
+
 const TESTS = {
   screen: {
-    title: 'Màn hình & thiết bị',
     icon: '📱',
     run: async () => {
       const screen = window.screen;
@@ -36,7 +198,6 @@ const TESTS = {
     },
   },
   performance: {
-    title: 'Hiệu năng',
     icon: '⚡',
     run: async () => {
       const t0 = performance.now();
@@ -66,7 +227,6 @@ const TESTS = {
     },
   },
   battery: {
-    title: 'Pin',
     icon: '🔋',
     run: async () => {
       if (!navigator.getBattery) return { status: 'ns', details: {}, note: 'Trình duyệt không hỗ trợ Battery Status API' };
@@ -83,7 +243,6 @@ const TESTS = {
     },
   },
   geolocation: {
-    title: 'Vị trí địa lý',
     icon: '📍',
     run: async () => {
       if (!navigator.geolocation) return { status: 'ns', details: {}, note: 'Không hỗ trợ Geolocation API' };
@@ -103,7 +262,6 @@ const TESTS = {
     },
   },
   motion: {
-    title: 'Cảm biến chuyển động',
     icon: '🌀',
     run: async () => {
       if (!window.DeviceMotionEvent && !window.DeviceOrientationEvent) return { status: 'ns', details: {}, note: 'Không hỗ trợ sự kiện chuyển động/hướng' };
@@ -122,7 +280,6 @@ const TESTS = {
     },
   },
   camera: {
-    title: 'Camera',
     icon: '📷',
     run: async () => {
       if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return { status: 'ns', details: {}, note: 'Không hỗ trợ mediaDevices' };
@@ -152,7 +309,6 @@ const TESTS = {
     },
   },
   microphone: {
-    title: 'Microphone',
     icon: '🎤',
     run: async () => {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return { status: 'ns', details: {}, note: 'Không hỗ trợ getUserMedia' };
@@ -177,7 +333,6 @@ const TESTS = {
     },
   },
   speaker: {
-    title: 'Loa / âm thanh phát',
     icon: '🔊',
     run: async () => {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -201,7 +356,6 @@ const TESTS = {
     },
   },
   vibration: {
-    title: 'Rung (Vibration)',
     icon: '📳',
     run: async () => {
       if (!navigator.vibrate) return { status: 'ns', details: {}, note: 'Không hỗ trợ Vibration API' };
@@ -214,7 +368,6 @@ const TESTS = {
     },
   },
   connectivity: {
-    title: 'Kết nối mạng',
     icon: '🌐',
     run: async () => {
       const nav = navigator;
@@ -235,7 +388,6 @@ const TESTS = {
     },
   },
   browser: {
-    title: 'Trình duyệt',
     icon: '🌐',
     run: async () => {
       const ua = navigator.userAgent;
@@ -248,13 +400,11 @@ const TESTS = {
         'Ngôn ngữ': language,
         'Múi giờ': timezone,
         'Cookie được bật': navigator.cookieEnabled ? 'Có' : 'Không',
-        'Tin nhắn': 'Thông tin cơ bản về trình duyệt',
       };
       return { status: 'pass', details, note: 'User-Agent có thể bị giả mạo trên một số trình duyệt' };
     },
   },
   storage: {
-    title: 'Lưu trữ',
     icon: '💾',
     run: async () => {
       const ls = testStorage('localStorage');
@@ -269,7 +419,6 @@ const TESTS = {
     },
   },
   graphics: {
-    title: 'Đồ họa (WebGL)',
     icon: '🎨',
     run: async () => {
       const canvas = document.createElement('canvas');
@@ -291,7 +440,6 @@ const TESTS = {
     },
   },
   audio: {
-    title: 'Web Audio',
     icon: '🎵',
     run: async () => {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -307,7 +455,6 @@ const TESTS = {
     },
   },
   notifications: {
-    title: 'Thông báo',
     icon: '🔔',
     run: async () => {
       if (!('Notification' in window)) return { status: 'ns', details: {}, note: 'Không hỗ trợ Notification API' };
@@ -320,7 +467,6 @@ const TESTS = {
     },
   },
   serviceworker: {
-    title: 'Service Worker',
     icon: '⚙️',
     run: async () => {
       if (!('serviceWorker' in navigator)) return { status: 'ns', details: {}, note: 'Không hỗ trợ Service Worker' };
@@ -329,7 +475,6 @@ const TESTS = {
     },
   },
   input: {
-    title: 'Nhập liệu',
     icon: '⌨️',
     run: async () => {
       const hasKeyboard = window.matchMedia('(pointer: fine)').matches;
@@ -345,7 +490,6 @@ const TESTS = {
     },
   },
   gamepad: {
-    title: 'Gamepad / tay game',
     icon: '🎮',
     run: async () => {
       if (!('getGamepads' in navigator)) return { status: 'ns', details: {}, note: 'Không hỗ trợ Gamepad API' };
@@ -357,7 +501,6 @@ const TESTS = {
     },
   },
   permissions: {
-    title: 'Quyền hạn',
     icon: '🔐',
     run: async () => {
       if (!navigator.permissions) return { status: 'ns', details: {}, note: 'Không hỗ trợ Permissions API' };
@@ -374,7 +517,6 @@ const TESTS = {
     },
   },
   clipboard: {
-    title: 'Clipboard',
     icon: '📋',
     run: async () => {
       if (!navigator.clipboard) return { status: 'ns', details: {}, note: 'Không hỗ trợ Clipboard API' };
@@ -389,6 +531,10 @@ const TESTS = {
     },
   },
 };
+
+function t(key) {
+  return LANG[STATE.lang][key] || key;
+}
 
 function testStorage(name) {
   try {
@@ -442,7 +588,7 @@ function statusColor(status) {
 }
 
 function statusLabel(status) {
-  return { pass: 'PASS', fail: 'FAIL', warn: 'WARN', ns: 'NOT_SUPPORTED', pending: 'PENDING' }[status];
+  return { pass: t('statusPass'), fail: t('statusFail'), warn: t('statusWarn'), ns: t('statusNs'), pending: t('statusPending') }[status];
 }
 
 function escapeHtml(s) {
@@ -456,10 +602,10 @@ function renderCard(id, test) {
 <article class="card" id="card-${id}">
   <div class="card-header">
     <h3><span class="icon">${test.icon}</span>${test.title}</h3>
-    <span class="badge pending" id="badge-${id}">PENDING</span>
+    <span class="badge pending" id="badge-${id}">${statusLabel('pending')}</span>
   </div>
   <div class="card-body" id="body-${id}">
-    <div class="row"><span class="k">Trạng thái</span><span class="v" id="val-${id}">Đang chạy...</span></div>
+    <div class="row"><span class="k">${t('lblStatus') || 'Trạng thái'}</span><span class="v" id="val-${id}">${t('valRunning')}</span></div>
   </div>
 </article>`;
 }
@@ -473,7 +619,7 @@ function updateCard(id, result) {
   badge.className = 'badge ' + cls;
   badge.textContent = statusLabel(result.status);
   val.textContent = statusLabel(result.status);
-  let html = `<div class="row"><span class="k">Trạng thái</span><span class="v">${badge.textContent}</span></div>`;
+  let html = `<div class="row"><span class="k">${t('lblStatus') || 'Trạng thái'}</span><span class="v">${badge.textContent}</span></div>`;
   if (result.details && Object.keys(result.details).length) {
     for (const [k, v] of Object.entries(result.details)) {
       html += `<div class="row"><span class="k">${escapeHtml(k)}</span><span class="v">${escapeHtml(String(v))}</span></div>`;
@@ -503,6 +649,7 @@ function updateKPIs() {
   document.getElementById('kpi-fail').textContent = fail;
   document.getElementById('kpi-warn').textContent = warn;
   updateProgress();
+  renderChart();
 }
 
 function loadHistory() {
@@ -511,6 +658,7 @@ function loadHistory() {
     STATE.history = raw ? JSON.parse(raw) : [];
   } catch (e) { STATE.history = []; }
   renderHistory();
+  renderCompareBtn();
 }
 
 function saveHistory(entry) {
@@ -518,42 +666,48 @@ function saveHistory(entry) {
   if (STATE.history.length > 20) STATE.history.length = 20;
   try { localStorage.setItem('device-test-history', JSON.stringify(STATE.history)); } catch (e) {}
   renderHistory();
+  renderCompareBtn();
 }
 
 function renderHistory() {
   const container = document.getElementById('history-list');
   if (!container) return;
   if (!STATE.history.length) {
-    container.innerHTML = '<p class="note">Chưa có lịch sử test nào.</p>';
+    container.innerHTML = '<p class="note">' + t('historyEmpty') + '</p>';
     return;
   }
   let html = '';
   for (const h of STATE.history) {
-    html += `<div class="history-item">
-      <div class="history-meta">${new Date(h.generated).toLocaleString('vi-VN')} &bull; ${h.pass}/${h.total} PASS</div>
-      <button class="btn btn-outline btn-sm history-load" data-ts="${h.generated}" title="Xem chi tiết">Xem chi tiết</button>
+    html += `<div class="history-item" onclick="openHistoryDetail('${h.generated}')">
+      <div class="history-meta">${new Date(h.generated).toLocaleString('vi-VN')} &bull; ${h.pass}/${h.total} ${t('statusPass')}</div>
+      <span class="badge ${statusColor('pass')}">${t('statusPass')}</span>
     </div>`;
   }
   container.innerHTML = html;
-  container.querySelectorAll('.history-load').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const ts = btn.getAttribute('data-ts');
-      const h = STATE.history.find(x => x.generated === ts);
-      if (h) showHistoryDetail(h);
-    });
-  });
 }
 
-function showHistoryDetail(h) {
+function renderCompareBtn() {
+  const btn = document.getElementById('btn-compare');
+  if (!btn) return;
+  if (STATE.history.length >= 2) {
+    btn.style.display = 'inline-block';
+  } else {
+    btn.style.display = 'none';
+  }
+}
+
+function openHistoryDetail(ts) {
+  const h = STATE.history.find(x => x.generated === ts);
+  if (!h) return;
   const modal = document.getElementById('history-modal');
   const body = document.getElementById('history-modal-body');
   if (!modal || !body) return;
-  let html = `<h3>Lịch sử: ${new Date(h.generated).toLocaleString('vi-VN')}</h3>`;
+  let html = `<h3>${t('historyTitle')}${new Date(h.generated).toLocaleString('vi-VN')}</h3>`;
   html += `<div class="kpis" style="margin-bottom:12px;">`;
-  html += `<div class="kpi"><div class="kpi-value">${h.total}</div><div class="kpi-label">Tổng</div></div>`;
-  html += `<div class="kpi"><div class="kpi-value" style="color:var(--pass)">${h.pass}</div><div class="kpi-label">PASS</div></div>`;
-  html += `<div class="kpi"><div class="kpi-value" style="color:var(--fail)">${h.fail}</div><div class="kpi-label">FAIL</div></div>`;
-  html += `<div class="kpi"><div class="kpi-value" style="color:var(--warn)">${h.warn}</div><div class="kpi-label">WARN</div></div>`;
+  html += `<div class="kpi"><div class="kpi-value">${h.total}</div><div class="kpi-label">${t('lblTotal')}</div></div>`;
+  html += `<div class="kpi"><div class="kpi-value" style="color:var(--pass)">${h.pass}</div><div class="kpi-label">${t('statusPass')}</div></div>`;
+  html += `<div class="kpi"><div class="kpi-value" style="color:var(--fail)">${h.fail}</div><div class="kpi-label">${t('statusFail')}</div></div>`;
+  html += `<div class="kpi"><div class="kpi-value" style="color:var(--warn)">${h.warn}</div><div class="kpi-label">${t('statusWarn')}</div></div>`;
   html += `</div>`;
   html += `<div class="cards-grid">`;
   for (const r of h.results) {
@@ -564,14 +718,15 @@ function showHistoryDetail(h) {
   modal.classList.add('open');
 }
 
+window.openHistoryDetail = openHistoryDetail;
+
 function closeHistoryModal() {
   const modal = document.getElementById('history-modal');
   if (modal) modal.classList.remove('open');
 }
 
 function exportJSON() {
-  const json = JSON.stringify({ generated: new Date().toISOString(), results: STATE.results }, null, 2);
-  return json;
+  return JSON.stringify({ generated: new Date().toISOString(), lang: STATE.lang, results: STATE.results }, null, 2);
 }
 
 function exportCSV() {
@@ -587,7 +742,7 @@ function copyJSON() {
   navigator.clipboard.writeText(json).then(() => {
     const btn = document.getElementById('btn-copy');
     const old = btn.textContent;
-    btn.textContent = 'Đã sao chép!';
+    btn.textContent = t('btnCopy') === btn.textContent ? 'Đã sao chép!' : 'Copied!';
     setTimeout(() => btn.textContent = old, 1500);
   }).catch(() => alert('Không sao chép được clipboard'));
 }
@@ -598,20 +753,187 @@ function downloadReport(fmt = 'json') {
     content = exportCSV();
     name = 'device-test-report-' + new Date().toISOString().slice(0, 16).replace(/:/g, '-') + '.csv';
     type = 'text/csv';
+  } else if (fmt === 'pdf') {
+    content = buildPDFContent();
+    name = 'device-test-report-' + new Date().toISOString().slice(0, 16).replace(/:/g, '-') + '.pdf';
+    type = 'application/pdf';
+    const { jsPDF } = window.jspdf || {};
+    if (!jsPDF) {
+      alert('Không tải được thư viện PDF');
+      return;
+    }
+    const doc = new jsPDF();
+    doc.setFontSize(16);
+    doc.text('Device Feature Tester Report', 20, 20);
+    doc.setFontSize(12);
+    doc.text('Generated: ' + new Date().toISOString(), 20, 35);
+    let y = 50;
+    doc.text('Total: ' + STATE.results.length, 20, y); y += 10;
+    doc.text('PASS: ' + STATE.results.filter(r => r.status === 'pass').length, 20, y); y += 10;
+    doc.text('FAIL: ' + STATE.results.filter(r => r.status === 'fail').length, 20, y); y += 10;
+    doc.text('WARN: ' + STATE.results.filter(r => r.status === 'warn').length, 20, y); y += 20;
+    for (const r of STATE.results) {
+      doc.text(r.id + ': ' + statusLabel(r.status), 20, y);
+      y += 10;
+      if (y > 280) { doc.addPage(); y = 20; }
+    }
+    doc.save(name);
+    return;
   } else {
     content = exportJSON();
     name = 'device-test-report-' + new Date().toISOString().slice(0, 16).replace(/:/g, '-') + '.json';
     type = 'application/json';
   }
-  const blob = new Blob([content], { type: type });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = name;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  if (fmt !== 'pdf') {
+    const blob = new Blob([content], { type: type });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+}
+
+function buildPDFContent() {
+  return exportJSON();
+}
+
+function shareResults() {
+  const json = exportJSON();
+  const encoded = btoa(unescape(encodeURIComponent(json)));
+  const url = window.location.origin + window.location.pathname + '?share=' + encoded;
+  navigator.clipboard.writeText(url).then(() => {
+    const btn = document.getElementById('btn-share');
+    const old = btn.textContent;
+    btn.textContent = 'Đã sao chép link!';
+    setTimeout(() => btn.textContent = old, 1500);
+  }).catch(() => alert('Không sao chép được link'));
+}
+
+function loadSharedResults() {
+  const params = new URLSearchParams(window.location.search);
+  const share = params.get('share');
+  if (!share) return;
+  try {
+    const json = decodeURIComponent(escape(atob(share)));
+    const data = JSON.parse(json);
+    if (data.results) {
+      STATE.results = data.results;
+      renderResultsFromData();
+      updateKPIs();
+    }
+  } catch (e) { /* ignore */ }
+}
+
+function renderResultsFromData() {
+  const grid = document.getElementById('cards-grid');
+  if (!grid) return;
+  grid.innerHTML = CARD_ORDER.map(id => {
+    const test = TESTS[id];
+    test.title = TEST_TITLES[STATE.lang][id] || id;
+    return renderCard(id, test);
+  }).join('');
+  for (const r of STATE.results) {
+    updateCard(r.id, r);
+  }
+}
+
+function renderChart() {
+  const ctx = document.getElementById('statsChart');
+  if (!ctx) return;
+  const pass = STATE.results.filter(r => r.status === 'pass').length;
+  const fail = STATE.results.filter(r => r.status === 'fail').length;
+  const warn = STATE.results.filter(r => r.status === 'warn').length;
+  const ns = STATE.results.filter(r => r.status === 'ns').length;
+  if (STATE.chart) {
+    STATE.chart.data.datasets[0].data = [pass, fail, warn, ns];
+    STATE.chart.update();
+    return;
+  }
+  STATE.chart = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: [t('statusPass'), t('statusFail'), t('statusWarn'), t('statusNs')],
+      datasets: [{
+        data: [pass, fail, warn, ns],
+        backgroundColor: [getComputedStyle(document.documentElement).getPropertyValue('--pass').trim() || '#22c55e',
+                          getComputedStyle(document.documentElement).getPropertyValue('--fail').trim() || '#ef4444',
+                          getComputedStyle(document.documentElement).getPropertyValue('--warn').trim() || '#f59e0b',
+                          getComputedStyle(document.documentElement).getPropertyValue('--ns').trim() || '#64748b'],
+      }],
+    },
+    options: { responsive: true, plugins: { legend: { position: 'bottom' } } },
+  });
+}
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const btn = document.getElementById('btn-theme');
+  if (STATE.theme === 'dark') {
+    STATE.theme = 'light';
+    html.classList.add('light');
+    btn.textContent = '☀️';
+    localStorage.setItem('device-test-theme', 'light');
+  } else {
+    STATE.theme = 'dark';
+    html.classList.remove('light');
+    btn.textContent = '🌙';
+    localStorage.setItem('device-test-theme', 'dark');
+  }
+  if (STATE.chart) STATE.chart.destroy();
+  STATE.chart = null;
+  renderChart();
+}
+
+function toggleLang() {
+  STATE.lang = STATE.lang === 'vi' ? 'en' : 'vi';
+  const html = document.documentElement;
+  html.lang = STATE.lang;
+  document.getElementById('page-title').textContent = t('pageTitle');
+  document.getElementById('brand-title').textContent = t('brand');
+  document.getElementById('tagline').textContent = t('tagline');
+  document.getElementById('lbl-total').textContent = t('lblTotal');
+  document.getElementById('lbl-pass').textContent = t('lblPass');
+  document.getElementById('lbl-fail').textContent = t('lblFail');
+  document.getElementById('lbl-warn').textContent = t('lblWarn');
+  document.getElementById('lbl-progress').textContent = t('lblProgress');
+  document.getElementById('lbl-chart').textContent = t('lblChart');
+  document.getElementById('lbl-legend').textContent = t('lblLegend');
+  document.getElementById('lbl-note').textContent = t('lblNote');
+  document.getElementById('lbl-history').textContent = t('lblHistory');
+  document.getElementById('lbl-compare').textContent = t('lblCompare');
+  document.getElementById('lbl-footer').textContent = t('lblFooter');
+  document.getElementById('btn-run').textContent = t('btnRun');
+  document.getElementById('btn-copy').textContent = t('btnCopy');
+  document.getElementById('btn-download-json').textContent = t('btnDownloadJson');
+  document.getElementById('btn-download-csv').textContent = t('btnDownloadCsv');
+  document.getElementById('btn-download-pdf').textContent = t('btnDownloadPdf');
+  document.getElementById('btn-share').textContent = t('btnShare');
+  document.getElementById('btn-history').textContent = t('btnHistory');
+  document.getElementById('btn-close-compare').textContent = t('btnCloseCompare');
+  document.getElementById('btn-compare').textContent = t('btnCompare');
+  document.getElementById('btn-close-history').textContent = t('closeHistoryModal');
+  if (STATE.history.length === 0) {
+    document.getElementById('history-list').innerHTML = '<p class="note">' + t('historyEmpty') + '</p>';
+  }
+  renderChart();
+  renderHistory();
+}
+
+function loadTheme() {
+  const saved = localStorage.getItem('device-test-theme');
+  const btn = document.getElementById('btn-theme');
+  if (saved === 'light') {
+    STATE.theme = 'light';
+    document.documentElement.classList.add('light');
+    btn.textContent = '☀️';
+  } else {
+    STATE.theme = 'dark';
+    btn.textContent = '🌙';
+  }
 }
 
 async function runAll() {
@@ -619,7 +941,11 @@ async function runAll() {
   STATE.running = true;
   document.getElementById('btn-run').disabled = true;
   const grid = document.getElementById('cards-grid');
-  grid.innerHTML = CARD_ORDER.map(id => renderCard(id, TESTS[id])).join('');
+  grid.innerHTML = CARD_ORDER.map(id => {
+    const test = TESTS[id];
+    test.title = TEST_TITLES[STATE.lang][id] || id;
+    return renderCard(id, test);
+  }).join('');
   STATE.results = [];
   for (const id of CARD_ORDER) {
     STATE.results.push({ id, status: 'pending' });
@@ -647,15 +973,55 @@ async function runAll() {
   document.getElementById('btn-run').disabled = false;
 }
 
+function openCompare() {
+  const section = document.getElementById('compare-section');
+  const list = document.getElementById('compare-list');
+  if (!section || !list) return;
+  let html = '';
+  for (const h of STATE.history) {
+    html += `<div class="compare-item">
+      <div><strong>${new Date(h.generated).toLocaleString('vi-VN')}</strong><br>${h.pass}/${h.total} ${t('statusPass')}</div>
+      <div>`;
+    for (const r of h.results) {
+      html += `<div class="row"><span class="k">${escapeHtml(r.id)}</span><span class="v badge ${statusColor(r.status)}">${statusLabel(r.status)}</span></div>`;
+    }
+    html += `</div></div>`;
+  }
+  list.innerHTML = html;
+  section.style.display = 'block';
+  section.scrollIntoView({ behavior: 'smooth' });
+}
+
+function closeCompare() {
+  document.getElementById('compare-section').style.display = 'none';
+}
+
 document.getElementById('btn-run').addEventListener('click', runAll);
 document.getElementById('btn-copy').addEventListener('click', copyJSON);
 document.getElementById('btn-download-json').addEventListener('click', () => downloadReport('json'));
 document.getElementById('btn-download-csv').addEventListener('click', () => downloadReport('csv'));
+document.getElementById('btn-download-pdf').addEventListener('click', () => downloadReport('pdf'));
+document.getElementById('btn-share').addEventListener('click', shareResults);
+document.getElementById('btn-history').addEventListener('click', () => {
+  const modal = document.getElementById('history-modal');
+  if (modal) modal.classList.add('open');
+});
 document.getElementById('btn-close-history').addEventListener('click', closeHistoryModal);
+document.getElementById('btn-compare').addEventListener('click', openCompare);
+document.getElementById('btn-close-compare').addEventListener('click', closeCompare);
+document.getElementById('btn-theme').addEventListener('click', toggleTheme);
+document.getElementById('btn-lang').addEventListener('click', toggleLang);
 
 document.addEventListener('DOMContentLoaded', () => {
+  loadTheme();
+  loadSharedResults();
   loadHistory();
-  runAll();
+  if (STATE.results.length === 0) {
+    runAll();
+  } else {
+    renderResultsFromData();
+    updateKPIs();
+  }
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }

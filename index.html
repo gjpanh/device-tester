@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Device Feature Tester</title>
+<title id="page-title">Device Feature Tester</title>
 <meta name="description" content="Test device & browser capabilities on phone and old computer. Runs on GitHub Pages.">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
@@ -11,8 +11,14 @@
 <body>
 <header class="site-header">
 <div class="container header-inner">
-<h1 class="brand">Device Feature Tester</h1>
-<p class="tagline">Kiểm tra thiết bị và trình duyệt trên điện thoại và máy tính cũ</p>
+<div class="header-left">
+<h1 class="brand" id="brand-title">Device Feature Tester</h1>
+<p class="tagline" id="tagline">Kiểm tra thiết bị và trình duyệt trên điện thoại và máy tính cũ</p>
+</div>
+<div class="header-controls">
+<button class="btn btn-icon" id="btn-theme" title="Chế độ tối/sáng" aria-label="Toggle theme">🌙</button>
+<button class="btn btn-icon" id="btn-lang" title="Tiếng Việt / English" aria-label="Toggle language">🇻🇳</button>
+</div>
 </div>
 </header>
 
@@ -21,31 +27,33 @@
 <div class="kpis">
 <div class="kpi">
 <div class="kpi-value" id="kpi-total">0</div>
-<div class="kpi-label">Tính năng đã test</div>
+<div class="kpi-label" id="lbl-total">Tính năng đã test</div>
 </div>
 <div class="kpi">
 <div class="kpi-value" id="kpi-pass">0</div>
-<div class="kpi-label">Hỗ trợ (PASS)</div>
+<div class="kpi-label" id="lbl-pass">Hỗ trợ (PASS)</div>
 </div>
 <div class="kpi">
 <div class="kpi-value" id="kpi-fail">0</div>
-<div class="kpi-label">Không hỗ trợ (FAIL)</div>
+<div class="kpi-label" id="lbl-fail">Không hỗ trợ (FAIL)</div>
 </div>
 <div class="kpi">
 <div class="kpi-value" id="kpi-warn">0</div>
-<div class="kpi-label">Cảnh báo (WARN)</div>
+<div class="kpi-label" id="lbl-warn">Cảnh báo (WARN)</div>
 </div>
 </div>
 <div class="progress-wrap">
-<div class="progress-label">Tiến độ</div>
+<div class="progress-label" id="lbl-progress">Tiến độ</div>
 <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
 <div class="progress-text" id="progress-text">0/0 (0%)</div>
 </div>
 <div class="actions">
-<button class="btn btn-primary" id="btn-run">Chạy lại toàn bộ test</button>
+<button class="btn btn-primary" id="btn-run" id-data="run">Chạy lại toàn bộ test</button>
 <button class="btn btn-outline" id="btn-copy">Sao chép JSON</button>
 <button class="btn btn-outline" id="btn-download-json">Tải JSON</button>
 <button class="btn btn-outline" id="btn-download-csv">Tải CSV</button>
+<button class="btn btn-outline" id="btn-download-pdf">Tải PDF</button>
+<button class="btn btn-outline" id="btn-share">Chia sẻ</button>
 <button class="btn btn-outline" id="btn-history">Lịch sử</button>
 </div>
 </section>
@@ -54,8 +62,15 @@
 <!-- Test cards injected here by app.js -->
 </section>
 
+<section class="chart-section" id="chart-section" style="display:none;">
+<h3 id="lbl-chart">Thống kê theo nhóm</h3>
+<div class="chart-container">
+<canvas id="statsChart"></canvas>
+</div>
+</section>
+
 <section class="legend">
-<h3>Chú thích trạng thái</h3>
+<h3 id="lbl-legend">Chú thích trạng thái</h3>
 <div class="badges">
 <span class="badge pass">PASS</span>
 <span class="badge fail">FAIL</span>
@@ -63,12 +78,21 @@
 <span class="badge ns">NOT_SUPPORTED</span>
 <span class="badge pending">PENDING</span>
 </div>
-<p class="note">Một số tính năng cần bạn cho phép quyền限 (camera, mic, vị trí, pin...) trước khi hiển thị kết quả chính xác.</p>
+<p class="note" id="lbl-note">Một số tính năng cần bạn cho phép quyền限 (camera, mic, vị trí, pin...) trước khi hiển thị kết quả chính xác.</p>
 </section>
 
-<section class="history-section">
-<h3>Lịch sử test (lưu cục bộ)</h3>
+<section class="history-section" id="history-section">
+<h3 id="lbl-history">Lịch sử test (lưu cục bộ)</h3>
 <div id="history-list"></div>
+<div class="compare-wrap" style="margin-top:12px;">
+<button class="btn btn-outline btn-sm" id="btn-compare" style="display:none;">So sánh các lần test</button>
+</div>
+</section>
+
+<section class="compare-section" id="compare-section" style="display:none;">
+<h3 id="lbl-compare">So sánh thiết bị</h3>
+<div id="compare-list"></div>
+<button class="btn btn-outline" id="btn-close-compare">Đóng so sánh</button>
 </section>
 </main>
 
@@ -82,10 +106,12 @@
 
 <footer class="site-footer">
 <div class="container">
-<p>Device Feature Tester &bull; Chạy tĩnh trên GitHub Pages &bull; Không thu thập dữ liệu cá nhân</p>
+<p id="lbl-footer">Device Feature Tester &bull; Chạy tĩnh trên GitHub Pages &bull; Không thu thập dữ liệu cá nhân</p>
 </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
