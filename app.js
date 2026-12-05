@@ -14,6 +14,13 @@ const LANG = {
     lblHistory: 'Lịch sử test (lưu cục bộ)',
     lblCompare: 'So sánh thiết bị',
     lblFooter: 'Device Feature Tester • Chạy tĩnh trên GitHub Pages • Không thu thập dữ liệu cá nhân',
+    lblQuality: 'Xác nhận chất lượng phần cứng',
+    lblCameraQuality: 'Ảnh camera rõ nét, không bị mờ hay vỡ điểm?',
+    lblMicQuality: 'Nghe rõ tiếng micro, không bị nghẹt hay kêu?',
+    lblSpeakerQuality: 'Nghe được tiếng thử từ loa, không bị phân tareas hay không tiếng?',
+    btnQualityYes: 'Có, hoạt động tốt',
+    btnQualityNo: 'Không, bị hư hoặc chất lượng kém',
+    lblQualityNote: 'Sau khi test tự động PASS, hãy kiểm tra chất lượng thực tế bằng mắt và tai. Nếu chọn "Không", tính năng sẽ được đánh dấu FAIL.',
     btnRun: 'Chạy lại toàn bộ test',
     btnCopy: 'Sao chép JSON',
     btnDownloadJson: 'Tải JSON',
@@ -69,6 +76,13 @@ const LANG = {
     lblHistory: 'Test history (local storage)',
     lblCompare: 'Compare devices',
     lblFooter: 'Device Feature Tester • Runs on GitHub Pages • No personal data collected',
+    lblQuality: 'Hardware quality confirmation',
+    lblCameraQuality: 'Is the camera image clear, not blurry or pixelated?',
+    lblMicQuality: 'Can you hear microphone sound clearly, not distorted or noisy?',
+    lblSpeakerQuality: 'Can you hear the test sound from speaker, not distorted or silent?',
+    btnQualityYes: 'Yes, works well',
+    btnQualityNo: 'No, broken or poor quality',
+    lblQualityNote: 'After automatic test PASS, verify actual quality with your eyes and ears. If you choose "No", the feature will be marked FAIL.',
     btnRun: 'Run all tests',
     btnCopy: 'Copy JSON',
     btnDownloadJson: 'Download JSON',
@@ -118,6 +132,9 @@ const STATE = {
   running: false,
   history: [],
   chart: null,
+  qualityPending: {},
+  qualityResults: {},
+  qualityResolve: {},
 };
 
 const CARD_ORDER = [
@@ -302,7 +319,7 @@ const TESTS = {
           'Số camera': videoInputs.length,
           'Camera sau (environment)': facing,
         };
-        return { status: videoInputs.length > 0 ? 'pass' : 'fail', details, note: 'Yêu cầu quyền truy cập camera' };
+        return { status: videoInputs.length > 0 ? 'pass' : 'fail', details, note: 'Yêu cầu quyền truy cập camera', needsQuality: true, qualityType: 'camera', qualityQuestion: t('lblCameraQuality') };
       } catch (e) {
         return { status: 'fail', details: {}, note: e.message };
       }
@@ -326,7 +343,7 @@ const TESTS = {
           return { status: 'fail', details: { 'Số mic': audioInputs.length }, note: 'Từ chối truy cập mic: ' + e.message };
         }
         const details = { 'Số microphone': audioInputs.length, 'Trạng thái': 'Đã thu thử nghiệm' };
-        return { status: 'pass', details, note: 'Yêu cầu quyền truy cập microphone' };
+        return { status: 'pass', details, note: 'Yêu cầu quyền truy cập microphone', needsQuality: true, qualityType: 'microphone', qualityQuestion: t('lblMicQuality') };
       } catch (e) {
         return { status: 'fail', details: {}, note: e.message };
       }
@@ -349,7 +366,7 @@ const TESTS = {
         await new Promise(r => setTimeout(r, 150));
         ctx.close();
         const details = { 'Trạng thái Web Audio': 'Đã phát âm thanh kiểm tra', 'Sample rate': ctx.sampleRate + ' Hz' };
-        return { status: 'pass', details, note: 'Web Audio API hoạt động (âm lượng rất nhỏ)' };
+        return { status: 'pass', details, note: 'Web Audio API hoạt động (âm lượng rất nhỏ)', needsQuality: true, qualityType: 'speaker', qualityQuestion: t('lblSpeakerQuality') };
       } catch (e) {
         return { status: 'fail', details: {}, note: e.message };
       }
@@ -598,6 +615,14 @@ function escapeHtml(s) {
 }
 
 function renderCard(id, test) {
+  const qualityHtml = test.needsQuality ? `
+    <div class="quality-wrap" id="quality-${id}" style="display:none;margin-top:10px;padding:12px;background:var(--surface-hover);border-radius:8px;border:1px solid var(--border);">
+      <div class="note" style="margin-bottom:8px;font-weight:700;">${test.qualityQuestion}</div>
+      <div class="actions" style="gap:8px;">
+        <button class="btn btn-primary btn-sm" onclick="confirmQuality('${id}', true)">${t('btnQualityYes')}</button>
+        <button class="btn btn-outline btn-sm" onclick="confirmQuality('${id}', false)">${t('btnQualityNo')}</button>
+      </div>
+    </div>` : '';
   return `
 <article class="card" id="card-${id}">
   <div class="card-header">
@@ -606,6 +631,7 @@ function renderCard(id, test) {
   </div>
   <div class="card-body" id="body-${id}">
     <div class="row"><span class="k">${t('lblStatus') || 'Trạng thái'}</span><span class="v" id="val-${id}">${t('valRunning')}</span></div>
+    ${qualityHtml}
   </div>
 </article>`;
 }
@@ -619,11 +645,24 @@ function updateCard(id, result) {
   badge.className = 'badge ' + cls;
   badge.textContent = statusLabel(result.status);
   val.textContent = statusLabel(result.status);
-  let html = `<div class="row"><span class="k">${t('lblStatus') || 'Trạng thái'}</span><span class="v" id="val-${id}">${badge.textContent}</span></div>`;
+  let html = `<div class="row"><span class="k">${t('lblStatus') || 'Trạng thái'}</span><span class="v">${badge.textContent}</span></div>`;
   if (result.details && Object.keys(result.details).length) {
     for (const [k, v] of Object.entries(result.details)) {
       html += `<div class="row"><span class="k">${escapeHtml(k)}</span><span class="v">${escapeHtml(String(v))}</span></div>`;
     }
+  }
+  if (result.note) html += `<div class="note">${escapeHtml(result.note)}</div>`;
+  if (result.needsQuality && result.status === 'pass') {
+    html += `<div class="quality-wrap" id="quality-${id}" style="margin-top:10px;padding:12px;background:var(--surface-hover);border-radius:8px;border:1px solid var(--border);">
+      <div class="note" style="margin-bottom:8px;font-weight:700;">${result.qualityQuestion}</div>
+      <div class="actions" style="gap:8px;">
+        <button class="btn btn-primary btn-sm" onclick="confirmQuality('${id}', true)">${t('btnQualityYes')}</button>
+        <button class="btn btn-outline btn-sm" onclick="confirmQuality('${id}', false)">${t('btnQualityNo')}</button>
+      </div>
+    </div>`;
+  }
+  body.innerHTML = html;
+}
   }
   if (result.note) html += `<div class="note">${escapeHtml(result.note)}</div>`;
   body.innerHTML = html;
@@ -840,8 +879,6 @@ function renderResultsFromData() {
     updateCard(r.id, r);
   }
 }
-
-function renderChart() {
   const ctx = document.getElementById('statsChart');
   if (!ctx) return;
   const pass = STATE.results.filter(r => r.status === 'pass').length;
@@ -947,16 +984,41 @@ async function runAll() {
     return renderCard(id, test);
   }).join('');
   STATE.results = [];
+  STATE.qualityPending = {};
+  STATE.qualityResults = {};
+  STATE.qualityResolve = {};
   for (const id of CARD_ORDER) {
     STATE.results.push({ id, status: 'pending' });
     updateCard(id, { status: 'pending' });
     updateKPIs();
     try {
       const result = await TESTS[id].run();
-      const entry = { id, status: result.status, details: result.details, note: result.note };
+      const entry = { id, status: result.status, details: result.details, note: result.note, needsQuality: result.needsQuality, qualityQuestion: result.qualityQuestion };
       const idx = STATE.results.findIndex(r => r.id === id);
       if (idx >= 0) STATE.results[idx] = entry;
       updateCard(id, entry);
+
+      // Nếu cần xác nhận chất lượng, chờ người dùng đánh giá
+      if (result.needsQuality && result.status === 'pass') {
+        STATE.qualityPending[id] = true;
+        await new Promise(resolve => {
+          STATE.qualityResolve[id] = resolve;
+        });
+        const qResult = STATE.qualityResults[id];
+        if (qResult === true) {
+          // Giữ PASS
+          updateCard(id, entry);
+        } else {
+          // FAIL do chất lượng không đạt
+          const failEntry = { id, status: 'fail', details: result.details, note: 'Chất lượng phần cứng không đạt (người dùng đánh giá)' };
+          const idx2 = STATE.results.findIndex(r => r.id === id);
+          if (idx2 >= 0) STATE.results[idx2] = failEntry;
+          updateCard(id, failEntry);
+        }
+        delete STATE.qualityPending[id];
+        delete STATE.qualityResolve[id];
+        delete STATE.qualityResults[id];
+      }
     } catch (e) {
       const entry = { id, status: 'fail', details: {}, note: 'Lỗi: ' + e.message };
       const idx = STATE.results.findIndex(r => r.id === id);
@@ -994,6 +1056,13 @@ function openCompare() {
 
 function closeCompare() {
   document.getElementById('compare-section').style.display = 'none';
+}
+
+function confirmQuality(id, isGood) {
+  STATE.qualityResults[id] = isGood;
+  if (STATE.qualityResolve[id]) {
+    STATE.qualityResolve[id]();
+  }
 }
 
 document.getElementById('btn-run').addEventListener('click', runAll);
