@@ -6,18 +6,19 @@
 <title id="page-title">Device Feature Tester</title>
 <meta name="description" content="Test device & browser capabilities on phone and old computer. Runs on GitHub Pages.">
 <link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="site-header">
+<header class="site-header" role="banner">
 <div class="container header-inner">
 <div class="header-left">
-<h1 class="brand" id="brand-title">Device Feature Tester</h1>
+<h1 class="brand" id="brand-title" aria-label="Device Feature Tester">Device Feature Tester</h1>
 <p class="tagline" id="tagline">Kiểm tra thiết bị và trình duyệt trên điện thoại và máy tính cũ</p>
 </div>
 <div class="header-controls">
-<button class="btn btn-icon" id="btn-theme" title="Chế độ tối/sáng" aria-label="Toggle theme">🌙</button>
-<button class="btn btn-icon" id="btn-lang" title="Tiếng Việt / English" aria-label="Toggle language">🇻🇳</button>
+<button class="btn btn-icon" id="btn-theme" title="Chế độ tối/sáng" aria-label="Toggle dark/light mode">🌙</button>
+<button class="btn btn-icon" id="btn-lang" title="Tiếng Việt / English" aria-label="Toggle language Vietnamese/English">🇻🇳</button>
 </div>
 </div>
 </header>
@@ -48,13 +49,13 @@
 <div class="progress-text" id="progress-text">0/0 (0%)</div>
 </div>
 <div class="actions">
-<button class="btn btn-primary" id="btn-run" id-data="run">Chạy lại toàn bộ test</button>
-<button class="btn btn-outline" id="btn-copy">Sao chép JSON</button>
-<button class="btn btn-outline" id="btn-download-json">Tải JSON</button>
-<button class="btn btn-outline" id="btn-download-csv">Tải CSV</button>
-<button class="btn btn-outline" id="btn-download-pdf">Tải PDF</button>
-<button class="btn btn-outline" id="btn-share">Chia sẻ</button>
-<button class="btn btn-outline" id="btn-history">Lịch sử</button>
+<button class="btn btn-primary" id="btn-run" id-data="run" aria-label="Chạy lại toàn bộ test">Chạy lại toàn bộ test</button>
+<button class="btn btn-outline" id="btn-copy" aria-label="Sao chép JSON">Sao chép JSON</button>
+<button class="btn btn-outline" id="btn-download-json" aria-label="Tải báo cáo JSON">Tải JSON</button>
+<button class="btn btn-outline" id="btn-download-csv" aria-label="Tải báo cáo CSV">Tải CSV</button>
+<button class="btn btn-outline" id="btn-download-pdf" aria-label="Tải báo cáo PDF">Tải PDF</button>
+<button class="btn btn-outline" id="btn-share" aria-label="Chia sẻ kết quả">Chia sẻ</button>
+<button class="btn btn-outline" id="btn-history" aria-label="Xem lịch sử test">Lịch sử</button>
 </div>
 </section>
 

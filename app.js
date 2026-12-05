@@ -21,6 +21,22 @@ const LANG = {
     btnQualityYes: 'Có, hoạt động tốt',
     btnQualityNo: 'Không, bị hư hoặc chất lượng kém',
     lblQualityNote: 'Sau khi test tự động PASS, hãy kiểm tra chất lượng thực tế bằng mắt và tai. Nếu chọn "Không", tính năng sẽ được đánh dấu FAIL.',
+    lblQualityScreen: 'Màn hình hiển thị đúng màu, không bị nhấp nháy hayPixels hỏng?',
+    lblQualityBattery: 'Pin giảm mức độ bình thường, không giảm quá nhanh?',
+    lblQualityGeolocation: 'Vị trí hiển thị chính xác, không sai cách xa?',
+    lblQualityMotion: 'Cảm biến chuyển động phản hồi đúng khi nghiêng/lắc thiết bị?',
+    lblQualityVibration: 'Thiết bị có rung rõ rệt khi test?',
+    lblQualityConnectivity: 'Kết nối mạng ổn định, không bị giật hay ngắt?',
+    lblQualityBrowser: 'Trình duyệt hoạt động mượt mà, không bị treo hay當机?',
+    lblQualityStorage: 'Lưu trữ hoạt động bình thường, có thể lưu và đọc dữ liệu?',
+    lblQualityGraphics: 'Đồ họa WebGL hiển thị đúng, không bị lỗi hiển thị?',
+    lblQualityAudio: 'Âm thanh phát rõ, không bị phân tareas hay kêu?',
+    lblQualityNotifications: 'Thông báo hiển thị đúng khi nhận được?',
+    lblQualityServiceworker: 'Service Worker hoạt động, có thể làm việc ngoại tuyến?',
+    lblQualityInput: 'Bàn phím, chuột, màn hình chạm phản hồi đúng khi nhấn/chạm?',
+    lblQualityGamepad: 'Tay game phản hồi đúng khi nhấn nút hay joystick di chuyển?',
+    lblQualityPermissions: 'Quyền hạn được cấp và thu hồi đúng như mong đợi?',
+    lblQualityClipboard: 'Sao chép và dán văn bản hoạt động bình thường?',
     btnRun: 'Chạy lại toàn bộ test',
     btnCopy: 'Sao chép JSON',
     btnDownloadJson: 'Tải JSON',
@@ -83,6 +99,22 @@ const LANG = {
     btnQualityYes: 'Yes, works well',
     btnQualityNo: 'No, broken or poor quality',
     lblQualityNote: 'After automatic test PASS, verify actual quality with your eyes and ears. If you choose "No", the feature will be marked FAIL.',
+    lblQualityScreen: 'Screen displays correct colors, no flickering or dead pixels?',
+    lblQualityBattery: 'Battery level decreases normally, not draining too fast?',
+    lblQualityGeolocation: 'Location is accurate, not far off?',
+    lblQualityMotion: 'Motion sensors respond correctly when tilting/shaking device?',
+    lblQualityVibration: 'Device vibrates noticeably during test?',
+    lblQualityConnectivity: 'Network connection is stable, no lag or disconnection?',
+    lblQualityBrowser: 'Browser runs smoothly, no freezing or crashing?',
+    lblQualityStorage: 'Storage works normally, can save and read data?',
+    lblQualityGraphics: 'WebGL graphics display correctly, no rendering errors?',
+    lblQualityAudio: 'Sound is clear, no distortion or noise?',
+    lblQualityNotifications: 'Notifications display correctly when received?',
+    lblQualityServiceworker: 'Service Worker works, can operate offline?',
+    lblQualityInput: 'Keyboard, mouse, touchscreen respond correctly when pressed/touched?',
+    lblQualityGamepad: 'Gamepad responds correctly when buttons pressed or joystick moved?',
+    lblQualityPermissions: 'Permissions are granted and revoked as expected?',
+    lblQualityClipboard: 'Copy and paste text works normally?',
     btnRun: 'Run all tests',
     btnCopy: 'Copy JSON',
     btnDownloadJson: 'Download JSON',
@@ -211,7 +243,7 @@ const TESTS = {
         'Loại con trỏ': pointer,
       };
       const pass = touchPoints > 0 || pointer !== 'none';
-      return { status: pass ? 'pass' : 'warn', details, note: 'Có ít nhất một phương thức nhập liệu (touch/chuột)' };
+      return { status: pass ? 'pass' : 'warn', details, note: 'Có ít nhất một phương thức nhập liệu (touch/chuột)', needsQuality: true, qualityType: 'screen', qualityQuestion: t('lblQualityScreen') };
     },
   },
   performance: {
@@ -256,7 +288,7 @@ const TESTS = {
         'Thời gian sạc còn lại': b.chargingTime === Infinity ? 'Không xác định' : b.chargingTime.toFixed(0) + ' giây',
         'Thời lượng dùng còn lại': b.dischargingTime === Infinity ? 'Không xác định' : b.dischargingTime.toFixed(0) + ' giây',
       };
-      return { status: 'pass', details, note: 'Yêu cầu quyền truy cập pin (thường tự cho phép)' };
+      return { status: 'pass', details, note: 'Yêu cầu quyền truy cập pin (thường tự cho phép)', needsQuality: true, qualityType: 'battery', qualityQuestion: t('lblQualityBattery') };
     },
   },
   geolocation: {
@@ -272,7 +304,7 @@ const TESTS = {
         'Độ cao': pos.coords.altitude === null ? 'Không có' : pos.coords.altitude + ' m',
         'Tốc độ': pos.coords.speed === null ? 'Không có' : pos.coords.speed + ' m/s',
       };
-      return { status: 'pass', details, note: 'Yêu cầu quyền truy cập vị trí' };
+      return { status: 'pass', details, note: 'Yêu cầu quyền truy cập vị trí', needsQuality: true, qualityType: 'geolocation', qualityQuestion: t('lblQualityGeolocation') };
       } catch (e) {
         return { status: 'fail', details: {}, note: 'Từ chối hoặc không xác định được vị trí: ' + e.message };
       }
@@ -293,7 +325,7 @@ const TESTS = {
         'Gia tốc / chuyển động': motion ? 'Hỗ trợ' : 'Từ chối / Không hỗ trợ',
         'Hướng thiết bị': orient ? 'Hỗ trợ' : 'Từ chối / Không hỗ trợ',
       };
-      return { status: (motion || orient) ? 'pass' : 'warn', details, note: 'Cảm biến gia tốc và con quay hồi chuyển (gyro)' };
+      return { status: (motion || orient) ? 'pass' : 'warn', details, note: 'Cảm biến gia tốc và con quay hồi chuyển (gyro)', needsQuality: true, qualityType: 'motion', qualityQuestion: t('lblQualityMotion') };
     },
   },
   camera: {
@@ -378,7 +410,7 @@ const TESTS = {
       if (!navigator.vibrate) return { status: 'ns', details: {}, note: 'Không hỗ trợ Vibration API' };
       try {
         navigator.vibrate(100);
-        return { status: 'pass', details: { 'Rung thử nghiệm': '100 ms' }, note: 'Thiết bị đã rung thử nghiệm (ngắn)' };
+        return { status: 'pass', details: { 'Rung thử nghiệm': '100 ms' }, note: 'Thiết bị đã rung thử nghiệm (ngắn)', needsQuality: true, qualityType: 'vibration', qualityQuestion: t('lblQualityVibration') };
       } catch (e) {
         return { status: 'fail', details: {}, note: e.message };
       }
@@ -401,7 +433,7 @@ const TESTS = {
         'Tốc độ tải mẫu': speed,
         'Dữ liệu tiết kiệm': conn ? (conn.saveData ? 'Bật' : 'Tắt') : 'Không có',
       };
-      return { status: online ? 'pass' : 'fail', details, note: 'Thử tải file mẫu để đo tốc độ thực tế' };
+      return { status: online ? 'pass' : 'fail', details, note: 'Thử tải file mẫu để đo tốc độ thực tế', needsQuality: true, qualityType: 'connectivity', qualityQuestion: t('lblQualityConnectivity') };
     },
   },
   browser: {
@@ -418,7 +450,7 @@ const TESTS = {
         'Múi giờ': timezone,
         'Cookie được bật': navigator.cookieEnabled ? 'Có' : 'Không',
       };
-      return { status: 'pass', details, note: 'User-Agent có thể bị giả mạo trên một số trình duyệt' };
+      return { status: 'pass', details, note: 'User-Agent có thể bị giả mạo trên một số trình duyệt', needsQuality: true, qualityType: 'browser', qualityQuestion: t('lblQualityBrowser') };
     },
   },
   storage: {
@@ -432,7 +464,7 @@ const TESTS = {
         'SessionStorage': testStorage('sessionStorage') ? 'Có' : 'Không',
       };
       const pass = ls || idb;
-      return { status: pass ? 'pass' : 'fail', details, note: 'localStorage/IndexedDB dùng để lưu kết quả test cục bộ' };
+      return { status: pass ? 'pass' : 'fail', details, note: 'localStorage/IndexedDB dùng để lưu kết quả test cục bộ', needsQuality: true, qualityType: 'storage', qualityQuestion: t('lblQualityStorage') };
     },
   },
   graphics: {
@@ -453,7 +485,7 @@ const TESTS = {
         'Kích thước texture tối đa': maxTex + ' px',
       };
       gl.getExtension('WEBGL_lose_context')?.loseContext?.();
-      return { status: 'pass', details, note: 'WebGL dùng để vẽ đồ họa 2D/3D trong trình duyệt' };
+      return { status: 'pass', details, note: 'WebGL dùng để vẽ đồ họa 2D/3D trong trình duyệt', needsQuality: true, qualityType: 'graphics', qualityQuestion: t('lblQualityGraphics') };
     },
   },
   audio: {
@@ -468,7 +500,7 @@ const TESTS = {
         'Số kênh tối đa': ctx.destination.maxChannelCount + ' kênh',
       };
       await ctx.close();
-      return { status: 'pass', details, note: 'Xử lý âm thanh kiểu chuyên nghiệp trong trình duyệt' };
+      return { status: 'pass', details, note: 'Xử lý âm thanh kiểu chuyên nghiệp trong trình duyệt', needsQuality: true, qualityType: 'audio', qualityQuestion: t('lblQualityAudio') };
     },
   },
   notifications: {
@@ -480,7 +512,7 @@ const TESTS = {
         try { perm = await Notification.requestPermission(); } catch (e) { perm = 'error'; }
       }
       const details = { 'Quyền thông báo': perm };
-      return { status: perm === 'granted' ? 'pass' : (perm === 'denied' ? 'fail' : 'warn'), details, note: 'Yêu cầu quyền hiển thị thông báo push' };
+      return { status: perm === 'granted' ? 'pass' : (perm === 'denied' ? 'fail' : 'warn'), details, note: 'Yêu cầu quyền hiển thị thông báo push', needsQuality: true, qualityType: 'notifications', qualityQuestion: t('lblQualityNotifications') };
     },
   },
   serviceworker: {
@@ -488,7 +520,7 @@ const TESTS = {
     run: async () => {
       if (!('serviceWorker' in navigator)) return { status: 'ns', details: {}, note: 'Không hỗ trợ Service Worker' };
       const details = { 'Hỗ trợ Service Worker': 'Có' };
-      return { status: 'pass', details, note: 'Dùng để làm việc ngoại tuyến và thông báo nền' };
+      return { status: 'pass', details, note: 'Dùng để làm việc ngoại tuyến và thông báo nền', needsQuality: true, qualityType: 'serviceworker', qualityQuestion: t('lblQualityServiceworker') };
     },
   },
   input: {
@@ -503,7 +535,7 @@ const TESTS = {
         'Màn hình chạm': hasTouch ? 'Có (' + navigator.maxTouchPoints + ' điểm)' : 'Không',
       };
       const pass = hasKeyboard || hasMouse || hasTouch;
-      return { status: pass ? 'pass' : 'fail', details, note: 'Kiểm tra thiết bị nhập liệu có sẵn' };
+      return { status: pass ? 'pass' : 'fail', details, note: 'Kiểm tra thiết bị nhập liệu có sẵn', needsQuality: true, qualityType: 'input', qualityQuestion: t('lblQualityInput') };
     },
   },
   gamepad: {
@@ -514,7 +546,7 @@ const TESTS = {
       const connected = Array.from(gp).filter(Boolean);
       const details = { 'Tay game kết nối': connected.length };
       connected.forEach((g, i) => { details['Tay game #' + (i + 1)] = g.id; });
-      return { status: connected.length > 0 ? 'pass' : 'warn', details, note: 'Nhấn nút trên tay game để phát hiện' };
+      return { status: connected.length > 0 ? 'pass' : 'warn', details, note: 'Nhấn nút trên tay game để phát hiện', needsQuality: true, qualityType: 'gamepad', qualityQuestion: t('lblQualityGamepad') };
     },
   },
   permissions: {
@@ -530,7 +562,7 @@ const TESTS = {
         } catch (e) { details[name] = 'lỗi'; }
       }
       const granted = Object.values(details).some(s => s === 'granted');
-      return { status: granted ? 'pass' : 'warn', details, note: 'Tra cứu trạng thái quyền hạn từng tính năng' };
+      return { status: granted ? 'pass' : 'warn', details, note: 'Tra cứu trạng thái quyền hạn từng tính năng', needsQuality: true, qualityType: 'permissions', qualityQuestion: t('lblQualityPermissions') };
     },
   },
   clipboard: {
@@ -541,7 +573,7 @@ const TESTS = {
         await navigator.clipboard.writeText('device-test');
         const text = await navigator.clipboard.readText();
         const details = { 'Ghi/đọc clipboard': text === 'device-test' ? 'Hoạt động' : 'Không đồng bộ' };
-        return { status: text === 'device-test' ? 'pass' : 'warn', details, note: 'Yêu cầu quyền truy cập clipboard' };
+        return { status: text === 'device-test' ? 'pass' : 'warn', details, note: 'Yêu cầu quyền truy cập clipboard', needsQuality: true, qualityType: 'clipboard', qualityQuestion: t('lblQualityClipboard') };
       } catch (e) {
         return { status: 'fail', details: {}, note: 'Từ chối truy cập clipboard: ' + e.message };
       }
@@ -588,16 +620,26 @@ async function measureFPS() {
 }
 
 async function measureDownloadSpeed() {
-  const url = 'https://speed.hetzner.de/1MB.bin';
-  const start = performance.now();
-  try {
-    const res = await fetch(url, { cache: 'no-store' });
-    const blob = await res.blob();
-    const ms = (performance.now() - start) / 1000;
-    const sizeMB = blob.size / 1048576;
-    const mbps = (sizeMB * 8 / ms).toFixed(2);
-    return mbps + ' Mbps (1MB mẫu)';
-  } catch (e) { return 'Lỗi: ' + e.message; }
+  const urls = [
+    'https://speed.hetzner.de/1MB.bin',
+    'https://proof.ovh.net/files/1Mb.dat',
+    'https://cachefly.cachefly.net/1mb.test'
+  ];
+  let lastError = null;
+  for (const url of urls) {
+    const start = performance.now();
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      const blob = await res.blob();
+      const ms = (performance.now() - start) / 1000;
+      const sizeMB = blob.size / 1048576;
+      const mbps = (sizeMB * 8 / ms).toFixed(2);
+      return mbps + ' Mbps (1MB mẫu)';
+    } catch (e) {
+      lastError = e.message;
+    }
+  }
+  return 'Lỗi: ' + lastError;
 }
 
 function statusColor(status) {
@@ -619,18 +661,18 @@ function renderCard(id, test) {
     <div class="quality-wrap" id="quality-${id}" style="display:none;margin-top:10px;padding:12px;background:var(--surface-hover);border-radius:8px;border:1px solid var(--border);">
       <div class="note" style="margin-bottom:8px;font-weight:700;">${test.qualityQuestion}</div>
       <div class="actions" style="gap:8px;">
-        <button class="btn btn-primary btn-sm" onclick="confirmQuality('${id}', true)">${t('btnQualityYes')}</button>
-        <button class="btn btn-outline btn-sm" onclick="confirmQuality('${id}', false)">${t('btnQualityNo')}</button>
+        <button class="btn btn-primary btn-sm" onclick="confirmQuality('${id}', true)" aria-label="${t('btnQualityYes')} cho ${test.title}">${t('btnQualityYes')}</button>
+        <button class="btn btn-outline btn-sm" onclick="confirmQuality('${id}', false)" aria-label="${t('btnQualityNo')} cho ${test.title}">${t('btnQualityNo')}</button>
       </div>
     </div>` : '';
   return `
-<article class="card" id="card-${id}">
+<article class="card" id="card-${id}" role="region" aria-label="${test.title} test result">
   <div class="card-header">
-    <h3><span class="icon">${test.icon}</span>${test.title}</h3>
-    <span class="badge pending" id="badge-${id}">${statusLabel('pending')}</span>
+    <h3><span class="icon" aria-hidden="true">${test.icon}</span>${test.title}</h3>
+    <span class="badge pending" id="badge-${id}" role="status" aria-live="polite">${statusLabel('pending')}</span>
   </div>
   <div class="card-body" id="body-${id}">
-    <div class="row"><span class="k">${t('lblStatus') || 'Trạng thái'}</span><span class="v" id="val-${id}">${t('valRunning')}</span></div>
+    <div class="row"><span class="k">${t('lblStatus') || 'Trạng thái'}</span><span class="v" id="val-${id}" role="status" aria-live="polite">${t('valRunning')}</span></div>
     ${qualityHtml}
   </div>
 </article>`;
@@ -1030,7 +1072,21 @@ async function runAll() {
   const pass = STATE.results.filter(r => r.status === 'pass').length;
   const fail = STATE.results.filter(r => r.status === 'fail').length;
   const warn = STATE.results.filter(r => r.status === 'warn').length;
-  saveHistory({ generated: new Date().toISOString(), total: STATE.results.length, pass, fail, warn, results: STATE.results });
+  saveHistory({
+    generated: new Date().toISOString(),
+    total: STATE.results.length,
+    pass,
+    fail,
+    warn,
+    results: STATE.results,
+    metadata: {
+      userAgent: navigator.userAgent,
+      platform: navigator.platform,
+      language: navigator.language,
+      screen: `${window.screen.width}×${window.screen.height}`,
+      devicePixelRatio: window.devicePixelRatio
+    }
+  });
   STATE.running = false;
   document.getElementById('btn-run').disabled = false;
 }
