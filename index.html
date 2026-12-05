@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Device Feature Tester</title>
+<meta name="description" content="Test device & browser capabilities on phone and old computer. Runs on GitHub Pages.">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+<div class="container header-inner">
+<h1 class="brand">Device Feature Tester</h1>
+<p class="tagline">Kiểm tra thiết bị và trình duyệt trên điện thoại và máy tính cũ</p>
+</div>
+</header>
+
+<main class="container">
+<section class="summary">
+<div class="kpis">
+<div class="kpi">
+<div class="kpi-value" id="kpi-total">0</div>
+<div class="kpi-label">Tính năng đã test</div>
+</div>
+<div class="kpi">
+<div class="kpi-value" id="kpi-pass">0</div>
+<div class="kpi-label">Hỗ trợ (PASS)</div>
+</div>
+<div class="kpi">
+<div class="kpi-value" id="kpi-fail">0</div>
+<div class="kpi-label">Không hỗ trợ (FAIL)</div>
+</div>
+<div class="kpi">
+<div class="kpi-value" id="kpi-warn">0</div>
+<div class="kpi-label">Cảnh báo (WARN)</div>
+</div>
+</div>
+<div class="progress-wrap">
+<div class="progress-label">Tiến độ</div>
+<div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+<div class="progress-text" id="progress-text">0/0 (0%)</div>
+</div>
+<div class="actions">
+<button class="btn btn-primary" id="btn-run">Chạy lại toàn bộ test</button>
+<button class="btn btn-outline" id="btn-copy">Sao chép JSON</button>
+<button class="btn btn-outline" id="btn-download-json">Tải JSON</button>
+<button class="btn btn-outline" id="btn-download-csv">Tải CSV</button>
+<button class="btn btn-outline" id="btn-history">Lịch sử</button>
+</div>
+</section>
+
+<section class="cards-grid" id="cards-grid">
+<!-- Test cards injected here by app.js -->
+</section>
+
+<section class="legend">
+<h3>Chú thích trạng thái</h3>
+<div class="badges">
+<span class="badge pass">PASS</span>
+<span class="badge fail">FAIL</span>
+<span class="badge warn">WARN</span>
+<span class="badge ns">NOT_SUPPORTED</span>
+<span class="badge pending">PENDING</span>
+</div>
+<p class="note">Một số tính năng cần bạn cho phép quyền限 (camera, mic, vị trí, pin...) trước khi hiển thị kết quả chính xác.</p>
+</section>
+
+<section class="history-section">
+<h3>Lịch sử test (lưu cục bộ)</h3>
+<div id="history-list"></div>
+</section>
+</main>
+
+<div class="modal" id="history-modal">
+<div class="modal-backdrop" onclick="closeHistoryModal()"></div>
+<div class="modal-content">
+<button class="modal-close" id="btn-close-history" onclick="closeHistoryModal()">×</button>
+<div id="history-modal-body"></div>
+</div>
+</div>
+
+<footer class="site-footer">
+<div class="container">
+<p>Device Feature Tester &bull; Chạy tĩnh trên GitHub Pages &bull; Không thu thập dữ liệu cá nhân</p>
+</div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
