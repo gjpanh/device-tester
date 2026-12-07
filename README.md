@@ -168,4 +168,35 @@ Nếu cần test các tính năng trên, phải viết ứng dụng gốc (`.exe
 
 - Một số tính năng (camera, micro, vị trí, thông báo...) cần bạn **nhấn "Cho phép"** khi trình duyệt hiện dialog yêu cầu quyền
 - Sau khi test tự động PASS, hãy **nhấn "Có/Không"** để xác nhận chất lượng thực tế. Chỉ khi cả hai điều kiện (truy cập được **VÀ** chất lượng tốt) thì mới PASS
-- Trên trình duyệt tự động (headless) không có người dùng nhæn dialog nên có thể hiển thị FAIL/WARN — đây là bình thường
+- Trên trình duyệt tự động (headless) không có người dùng nhấn dialog nên có thể hiển thị FAIL/WARN — đây là bình thường
+
+---
+
+## Troubleshooting
+
+| Vấn đề | Nguyên nhân | Cách khắc phục |
+|--------|-------------|----------------|
+| Các test bị treo PENDING | Trình duyệt không cho phép quyền (camera, mic, vị trí...) | Nhấn "Cho phép" khi trình duyệt hiện dialog, hoặc vào cài đặt trình duyệt bật quyền |
+| Không hiển thị biểu đồ | Cần ít nhất 2 lần test trong lịch sử | Chạy test ít nhất 2 lần để biểu đồ xu hướng hiện ra |
+| Webhook không gửi được | URL webhook không chính xác hoặc không có internet | Kiểm tra lại URL webhook, đảm bảo thiết bị có kết nối internet |
+| Trang bị lỗi sau khi cập nhật | Service worker cache phiên bản cũ | Nhấn Ctrl+F5 để cắt bỏ cache, hoặc xóa dữ liệu trang web |
+| Microphone FAIL | Không có micro hoặc trình duyệt từ chối quyền | Kiểm tra micro vật lý, bật quyền micro trong cài đặt trình duyệt |
+| Gamepad WARN | Không có tay game kết nối | Kết nối tay game rồi nhấn nút trên tay game để phát hiện |
+
+---
+
+## Contributing
+
+Chào mừng mọi đóng góp! Để đóng góp:
+
+1. Fork repository này
+2. Tạo nhánh mới: `git checkout -b feature/ten-tinh-nang`
+3. Thay đổi và commit: `git commit -m "Thêm tính năng mới"`
+4. Push lên nhánh: `git push origin feature/ten-tinh-nang`
+5. Tạo Pull Request trên GitHub
+
+---
+
+## License
+
+MIT License - xem file LICENSE để biết thêm chi tiết.
