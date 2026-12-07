@@ -6,7 +6,9 @@ Link demo: `https://gjpanh.github.io/device-tester/`
 
 ---
 
-## Tính năng kiểm tra thiết bị (20 test)
+## Tính năng kiểm tra thiết bị (25 test)
+
+### Test tự động (20 test)
 
 | STT | Tính năng | Nội dung kiểm tra |
 |-----|-----------|-------------------|
@@ -31,48 +33,78 @@ Link demo: `https://gjpanh.github.io/device-tester/`
 | 19 | Quyền hạn | Tra cứu camera, mic, vị trí, thông báo |
 | 20 | Clipboard | Ghi/đọc clipboard |
 
+### Test nâng cao (phần cứng sâu) - 5 test thủ công
+
+| STT | Tính năng | Nội dung kiểm tra |
+|-----|-----------|-------------------|
+| 21 | Điểm chết màn hình | Hiển thị màn hình màu đầy đủ (đỏ, xanh lá, xanh dương, trắng, đen, vàng, vàng tím, xanh dương nhạt), chạm để chuyển màu, quan sát điểm chết |
+| 22 | Độ trễ chạm màn hình | Chạm vào ô màu thay đổi, hệ thống đo thời gian phản hồi (ms) |
+| 23 | Tốc độ giảm pin | Ghi nhận mức pin ban đầu và sau 10 giây, tính tốc độ giảm/% giờ |
+| 24 | Stress test CPU | Chạy tải CPU nặng trong 30 giây, đo FPS trung bình trong khi tải |
+| 25 | Rò rỉ bộ nhớ | Cấp phát 500 mảng × 10.000 phần tử, kiểm tra heap tăng không |
+
 ---
 
 ## Tính năng ứng dụng
 
 ### 1. Chạy tự động
-Toàn bộ 20 test chạy ngay khi mở trang, không cần bấm nút.
+Toàn bộ 20 test tự động chạy ngay khi mở trang.
 
-### 2. Chạy lại toàn bộ test
-Nút **"Chạy lại toàn bộ test"** chạy lại hết 20 test theo thứ tự, cập nhật từng thẻ kết quả ngay lập tức.
+### 2. Xác nhận chất lượng phần cứng (mọi test)
+Sau khi test tự động PASS, trang hiển thị câu hỏi xác nhận chất lượng thực tế:
+- **Camera**: "Ảnh camera rõ nét, không bị mờ hay vỡ điểm?"
+- **Microphone**: "Nghe rõ tiếng micro, không bị nghẹt hay kêu?"
+- **Loa**: "Nghe được tiếng thử từ loa, không bị phân tareas hay không tiếng?"
+- **Màn hình**: "Màn hình hiển thị đúng màu, không bị nhấp nháy hayPixels hỏng?"
+- **Pin**: "Pin giảm mức độ bình thường, không giảm quá nhanh?"
+- Và tất cả 25 test khác...
 
-### 3. Thanh tiến độ
-Hiển thị % hoàn thành real-time (ví dụ: 12/20 (60%)).
+Nếu chọn **"Không"**, tính năng sẽ được đánh dấu **FAIL** dù test tự động PASS. Điều này đảm bảo chỉ đánh giá PASS khi phần cứng thực sự hoạt động tốt.
 
-### 4. KPI tổng hợp
+### 3. Chạy lại toàn bộ test
+Nút **"Chạy lại toàn bộ test"** chạy lại hết 20 test tự động theo thứ tự.
+
+### 4. Test nâng cao thủ công
+5 test phần cứng sâu có nút bấm riêng, chạy khi người dùng cần.
+
+### 5. Thanh tiến độ
+Hiển thị % hoàn thành real-time.
+
+### 6. KPI tổng hợp
 Hiển thị tổng số tính năng, số PASS, FAIL, WARN trên đầu trang.
 
-### 5. Chế độ tối/sáng (Dark/Light mode)
+### 7. Chế độ tối/sáng (Dark/Light mode)
 Nút 🌙/☀️ trên header, lưu lựa chọn vào localStorage.
 
-### 6. Tiếng Việt / Tiếng Anh
-Nút 🇻🇳 chuyển đổi ngôn ngữ toàn trang (tiêu đề, nhãn, nút bấm, chú thích...).
+### 8. Tiếng Việt / Tiếng Anh
+Nút 🇻🇳 chuyển đổi ngôn ngữ toàn trang.
 
-### 7. Biểu đồ thống kê
+### 9. Biểu đồ thống kê
 Biểu đồ doughnut (Chart.js) hiển thị tỷ lệ PASS / FAIL / WARN / NOT_SUPPORTED.
 
-### 8. Lịch sử test (lưu cục bộ)
+### 10. Phân tích xu hướng hiệu năng
+Biểu đồ line chart so sánh PASS/FAIL giữa các lần test trước, theo dõi việc hiệu năng suy giảm theo thời gian.
+
+### 11. Lịch sử test (lưu cục bộ)
 - Lưu tối đa 20 lần test vào `localStorage`
 - Xem danh sách lịch sử với thời gian và tỷ lệ PASS
-- Nhấn **"Xem chi tiết"** để xem kết quả từng tính năng của lần test đó
+- Nhấn **"Xem chi tiết"** để xem kết quả từng tính năng
 
-### 9. So sánh thiết bị
-So sánh nhiều lần test side-by-side (cần ≥2 lần test trong lịch sử).
+### 12. So sánh thiết bị
+So sánh nhiều lần test side-by-side.
 
-### 10. Xuất báo cáo
+### 13. Xuất báo cáo
 - **Tải JSON**: toàn bộ kết quả test dạng JSON
 - **Tải CSV**: bảng csv id, status, note
 - **Tải PDF**: báo cáo PDF bằng jsPDF
 
-### 11. Chia sẻ kết quả
-Mã hóa kết quả thành link, copy link để gửi cho người khác xem (qua tham số `?share=`).
+### 14. Chia sẻ kết quả
+Mã hóa kết quả thành link, copy link để gửi cho người khác xem.
 
-### 12. PWA (Progressive Web App)
+### 15. Gửi báo cáo tự động (Webhook)
+Nhập webhook URL (Slack, Discord, hoặc webhook tùy chỉnh), sau khi hoàn tất toàn bộ test, báo cáo JSON sẽ được gửi tự động.
+
+### 16. PWA (Progressive Web App)
 - `manifest.json`: có thể cài đặt như ứng dụng trên điện thoại
 - `sw.js`: service worker, hoạt động ngoại tuyến (offline)
 
@@ -93,7 +125,7 @@ Không cần cài đặt, không cần mạng (trừ khi đo tốc độ kết n
 ## Triển khai lên GitHub Pages
 
 1. Tạo repository mới trên GitHub (ví dụ: `device-tester`)
-2. Đẩy toàn bộ file (`index.html`, `style.css`, `app.js`, `manifest.json`, `sw.js`, `README.md`) lên nhánh `main`
+2. Đẩy toàn bộ file lên nhánh `main`
 3. Vào **Settings → Pages → Source**, chọn **Deploy from a branch**, nhánh `main`, thư mục `/ (root)`, bấm **Save**
 4. Đợi 1-2 phút, website có tại: `https://<user>.github.io/<repo>/`
 
@@ -103,12 +135,15 @@ Không cần cài đặt, không cần mạng (trừ khi đo tốc độ kết n
 
 | File | Mô tả |
 |------|-------|
-| `index.html` | Khung giao diện, progress bar, lịch sử, modal, nhúng Chart.js + jsPDF |
-| `style.css` | Giao diện mobile-first, dark/light mode, tối thiểu, chạy mượt trên máy cũ |
-| `app.js` | 20 module test, tổng hợp KPI, lịch sử, xuất JSON/CSV/PDF, chia sẻ, PWA |
-| `manifest.json` | Cấu hình PWA (cài đặt như app) |
+| `index.html` | Khung giao diện, 25 test cards, advanced section, trend chart, webhook form, modals |
+| `style.css` | Giao diện mobile-first, dark/light mode, dead pixel fullscreen, touch latency fullscreen, advanced grid |
+| `app.js` | 25 module test, quality confirmation, trend chart, webhook, modals, PWA |
+| `manifest.json` | Cấu hình PWA |
 | `sw.js` | Service worker cho hoạt động offline |
+| `favicon.svg` | Biểu tượng trang web |
+| `test-app.js` | Unit tests (14 test cases) |
 | `README.md` | Hướng dẫn sử dụng |
+| `.github/workflows/ci-cd.yml` | GitHub Actions CI/CD tự động deploy |
 
 Không dùng framework, không cần build tool.
 
@@ -120,8 +155,8 @@ Một số tính năng phần cứng **không thể kiểm tra qua trình duyệ
 
 - Cường độ sóng di động chính xác, SMS, cuộc gọi
 - Kích thước màn hình vật lý (inch)
-- Nhiệt độ thiết bị, công suất sạc
-- Chất lượng loa/microphone đo lường
+- Nhiệt độ thiết bị thực, công suất sạc
+- Chất lượng loa/microphone đo lường kỹ thuật (chỉ dựa trên đánh giá chủ quan)
 - NFC, Web Bluetooth, Web USB, Web Serial, Web HID
 - Vân tay, khuôn mặt (biometrics)
 
@@ -132,5 +167,5 @@ Nếu cần test các tính năng trên, phải viết ứng dụng gốc (`.exe
 ## Lưu ý khi sử dụng
 
 - Một số tính năng (camera, micro, vị trí, thông báo...) cần bạn **nhấn "Cho phép"** khi trình duyệt hiện dialog yêu cầu quyền
-- Trên trình duyệt tự động (headless) không có người dùng nhæn dialog nên có thể hiển thị FAIL/WARN — đây là bình thường, không phải lỗi code
-- Trên thiết bị thật, nhấn "Cho phép" quyền thì kết quả sẽ chính xác hơn
+- Sau khi test tự động PASS, hãy **nhấn "Có/Không"** để xác nhận chất lượng thực tế. Chỉ khi cả hai điều kiện (truy cập được **VÀ** chất lượng tốt) thì mới PASS
+- Trên trình duyệt tự động (headless) không có người dùng nhæn dialog nên có thể hiển thị FAIL/WARN — đây là bình thường

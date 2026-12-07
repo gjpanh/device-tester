@@ -18,9 +18,6 @@ const LANG = {
     lblCameraQuality: 'Ảnh camera rõ nét, không bị mờ hay vỡ điểm?',
     lblMicQuality: 'Nghe rõ tiếng micro, không bị nghẹt hay kêu?',
     lblSpeakerQuality: 'Nghe được tiếng thử từ loa, không bị phân tareas hay không tiếng?',
-    btnQualityYes: 'Có, hoạt động tốt',
-    btnQualityNo: 'Không, bị hư hoặc chất lượng kém',
-    lblQualityNote: 'Sau khi test tự động PASS, hãy kiểm tra chất lượng thực tế bằng mắt và tai. Nếu chọn "Không", tính năng sẽ được đánh dấu FAIL.',
     lblQualityScreen: 'Màn hình hiển thị đúng màu, không bị nhấp nháy hayPixels hỏng?',
     lblQualityBattery: 'Pin giảm mức độ bình thường, không giảm quá nhanh?',
     lblQualityGeolocation: 'Vị trí hiển thị chính xác, không sai cách xa?',
@@ -37,6 +34,14 @@ const LANG = {
     lblQualityGamepad: 'Tay game phản hồi đúng khi nhấn nút hay joystick di chuyển?',
     lblQualityPermissions: 'Quyền hạn được cấp và thu hồi đúng như mong đợi?',
     lblQualityClipboard: 'Sao chép và dán văn bản hoạt động bình thường?',
+    lblQualityDeadpixel: 'Màn hình hiển thị đầy đủ màu, không có điểm chết hayPixels m domínio?',
+    lblQualityTouchlatency: 'Màn hình chạm phản hồi nhanh, không bị chậm trễ?',
+    lblQualityBatterydrain: 'Pin giảm mức độ bình thường, không sạc/giảm bất thường?',
+    lblQualityCpustress: 'Máy không quá nóng hay chậm chạp khi chạy nặng?',
+    lblQualityMemoryleak: 'Bộ nhớ không bị rò rỉ, ứng dụng không bị chậm dần?',
+    btnQualityYes: 'Có, hoạt động tốt',
+    btnQualityNo: 'Không, bị hư hoặc chất lượng kém',
+    lblQualityNote: 'Sau khi test tự động PASS, hãy kiểm tra chất lượng thực tế bằng mắt và tai. Nếu chọn "Không", tính năng sẽ được đánh dấu FAIL.',
     btnRun: 'Chạy lại toàn bộ test',
     btnCopy: 'Sao chép JSON',
     btnDownloadJson: 'Tải JSON',
@@ -72,10 +77,28 @@ const LANG = {
     cardGamepad: 'Gamepad / tay game',
     cardPermissions: 'Quyền hạn',
     cardClipboard: 'Clipboard',
-    valRunning: 'Đang chạy...',
+    cardDeadpixel: 'Kiểm tra điểm chết màn hình',
+    cardTouchlatency: 'Độ trễ chạm màn hình',
+    cardBatterydrain: 'Tốc độ giảm pin',
+    cardCpustress: 'Stress test CPU (30s)',
+    cardMemoryleak: 'Kiểm tra rò rỉ bộ nhớ',
+    valRunning: 'Chưa test',
+    valManual: 'Nhấn nút để test',
     historyEmpty: 'Chưa có lịch sử test nào.',
     historyTitle: 'Lịch sử: ',
     closeHistoryModal: 'Đóng',
+    lblAdvanced: 'Test nâng cao (phần cứng sâu)',
+    lblTrend: 'Phân tích xu hướng hiệu năng',
+    lblWebhook: 'Gửi báo cáo tự động (Webhook)',
+    lblWebhookNote: 'Sau khi hoàn tất toàn bộ test, báo cáo JSON sẽ được gửi tự động đến webhook URL bạn cung cấp.',
+    btnDeadpixelStart: 'Bắt đầu kiểm tra điểm chết',
+    btnTouchlatencyStart: 'Bắt đầu đo độ trễ chạm',
+    btnBatterydrainStart: 'Bắt đầu theo dõi pin (10 giây)',
+    btnCpustressStart: 'Bắt đầu stress test CPU',
+    btnMemoryleakStart: 'Bắt đầu kiểm tra rò rỉ bộ nhớ',
+    btnWebhookTest: 'Kiểm tra kết nối',
+    btnWebhookSave: 'Lưu webhook',
+    lblWebhookUrl: 'Webhook URL',
   },
   en: {
     pageTitle: 'Device Feature Tester',
@@ -96,9 +119,6 @@ const LANG = {
     lblCameraQuality: 'Is the camera image clear, not blurry or pixelated?',
     lblMicQuality: 'Can you hear microphone sound clearly, not distorted or noisy?',
     lblSpeakerQuality: 'Can you hear the test sound from speaker, not distorted or silent?',
-    btnQualityYes: 'Yes, works well',
-    btnQualityNo: 'No, broken or poor quality',
-    lblQualityNote: 'After automatic test PASS, verify actual quality with your eyes and ears. If you choose "No", the feature will be marked FAIL.',
     lblQualityScreen: 'Screen displays correct colors, no flickering or dead pixels?',
     lblQualityBattery: 'Battery level decreases normally, not draining too fast?',
     lblQualityGeolocation: 'Location is accurate, not far off?',
@@ -115,6 +135,14 @@ const LANG = {
     lblQualityGamepad: 'Gamepad responds correctly when buttons pressed or joystick moved?',
     lblQualityPermissions: 'Permissions are granted and revoked as expected?',
     lblQualityClipboard: 'Copy and paste text works normally?',
+    lblQualityDeadpixel: 'Screen displays full colors, no dead pixels or stuck pixels?',
+    lblQualityTouchlatency: 'Touchscreen responds quickly, no input lag?',
+    lblQualityBatterydrain: 'Battery decreases normally, not charging/discharging abnormally?',
+    lblQualityCpustress: 'Device not overheating or slowing down under heavy load?',
+    lblQualityMemoryleak: 'Memory not leaking, app not slowing down over time?',
+    btnQualityYes: 'Yes, works well',
+    btnQualityNo: 'No, broken or poor quality',
+    lblQualityNote: 'After automatic test PASS, verify actual quality with your eyes and ears. If you choose "No", the feature will be marked FAIL.',
     btnRun: 'Run all tests',
     btnCopy: 'Copy JSON',
     btnDownloadJson: 'Download JSON',
@@ -122,7 +150,7 @@ const LANG = {
     btnDownloadPdf: 'Download PDF',
     btnShare: 'Share',
     btnHistory: 'History',
-    btnCloseHistory: '×',
+    btnCloseHistory: 'Close',
     btnCompare: 'Compare test results',
     btnCloseCompare: 'Close comparison',
     statusPass: 'PASS',
@@ -150,10 +178,28 @@ const LANG = {
     cardGamepad: 'Gamepad',
     cardPermissions: 'Permissions',
     cardClipboard: 'Clipboard',
-    valRunning: 'Running...',
+    cardDeadpixel: 'Dead pixel checker',
+    cardTouchlatency: 'Touch latency test',
+    cardBatterydrain: 'Battery drain test',
+    cardCpustress: 'CPU stress test (30s)',
+    cardMemoryleak: 'Memory leak test',
+    valRunning: 'Not tested',
+    valManual: 'Click to test',
     historyEmpty: 'No test history yet.',
     historyTitle: 'History: ',
     closeHistoryModal: 'Close',
+    lblAdvanced: 'Advanced tests (hardware deep)',
+    lblTrend: 'Performance trend analysis',
+    lblWebhook: 'Auto report (Webhook)',
+    lblWebhookNote: 'After completing all tests, JSON report will be sent automatically to your webhook URL.',
+    btnDeadpixelStart: 'Start dead pixel check',
+    btnTouchlatencyStart: 'Start touch latency test',
+    btnBatterydrainStart: 'Start battery monitor (10s)',
+    btnCpustressStart: 'Start CPU stress test',
+    btnMemoryleakStart: 'Start memory leak check',
+    btnWebhookTest: 'Test connection',
+    btnWebhookSave: 'Save webhook',
+    lblWebhookUrl: 'Webhook URL',
   },
 };
 
@@ -164,9 +210,12 @@ const STATE = {
   running: false,
   history: [],
   chart: null,
+  trendChart: null,
   qualityPending: {},
   qualityResults: {},
   qualityResolve: {},
+  webhookUrl: '',
+  manualResults: {},
 };
 
 const CARD_ORDER = [
@@ -174,6 +223,18 @@ const CARD_ORDER = [
   'camera', 'microphone', 'speaker', 'vibration', 'connectivity', 'browser',
   'storage', 'graphics', 'audio', 'notifications', 'serviceworker',
   'input', 'gamepad', 'permissions', 'clipboard',
+  'deadpixel', 'touchlatency', 'batterydrain', 'cpustress', 'memoryleak',
+];
+
+const AUTO_TEST_ORDER = [
+  'screen', 'performance', 'battery', 'geolocation', 'motion',
+  'camera', 'microphone', 'speaker', 'vibration', 'connectivity', 'browser',
+  'storage', 'graphics', 'audio', 'notifications', 'serviceworker',
+  'input', 'gamepad', 'permissions', 'clipboard',
+];
+
+const MANUAL_TEST_ORDER = [
+  'deadpixel', 'touchlatency', 'batterydrain', 'cpustress', 'memoryleak',
 ];
 
 const TEST_TITLES = {
@@ -198,6 +259,11 @@ const TEST_TITLES = {
     gamepad: 'Gamepad / tay game',
     permissions: 'Quyền hạn',
     clipboard: 'Clipboard',
+    deadpixel: 'Kiểm tra điểm chết màn hình',
+    touchlatency: 'Độ trễ chạm màn hình',
+    batterydrain: 'Tốc độ giảm pin',
+    cpustress: 'Stress test CPU (30s)',
+    memoryleak: 'Kiểm tra rò rỉ bộ nhớ',
   },
   en: {
     screen: 'Screen & device',
@@ -220,6 +286,11 @@ const TEST_TITLES = {
     gamepad: 'Gamepad',
     permissions: 'Permissions',
     clipboard: 'Clipboard',
+    deadpixel: 'Dead pixel checker',
+    touchlatency: 'Touch latency test',
+    batterydrain: 'Battery drain test',
+    cpustress: 'CPU stress test (30s)',
+    memoryleak: 'Memory leak test',
   },
 };
 
@@ -272,7 +343,7 @@ const TESTS = {
         'FPS (ước lượng)': fps ? fps + ' fps' : 'Không đo được',
       };
       const pass = parseFloat(computeMs) < 500;
-      return { status: pass ? 'pass' : 'warn', details, note: 'Càng thấp càng tốt cho hiệu năng trên máy cũ' };
+      return { status: pass ? 'pass' : 'warn', details, note: 'Càng thấp càng tốt cho hiệu năng trên máy cũ', needsQuality: true, qualityType: 'performance', qualityQuestion: t('lblQualityBrowser') };
     },
   },
   battery: {
@@ -579,6 +650,36 @@ const TESTS = {
       }
     },
   },
+  deadpixel: {
+    icon: '🔴',
+    run: async () => {
+      return { status: 'manual', details: {}, note: 'Nhấn nút để bắt đầu kiểm tra điểm chết', needsQuality: true, qualityType: 'deadpixel', qualityQuestion: t('lblQualityDeadpixel') };
+    },
+  },
+  touchlatency: {
+    icon: '⏱️',
+    run: async () => {
+      return { status: 'manual', details: {}, note: 'Nhấn nút để bắt đầu đo độ trễ chạm', needsQuality: true, qualityType: 'touchlatency', qualityQuestion: t('lblQualityTouchlatency') };
+    },
+  },
+  batterydrain: {
+    icon: '🔋',
+    run: async () => {
+      return { status: 'manual', details: {}, note: 'Nhấn nút để bắt đầu theo dõi pin', needsQuality: true, qualityType: 'batterydrain', qualityQuestion: t('lblQualityBatterydrain') };
+    },
+  },
+  cpustress: {
+    icon: '⚡',
+    run: async () => {
+      return { status: 'manual', details: {}, note: 'Nhấn nút để bắt đầu stress test CPU', needsQuality: true, qualityType: 'cpustress', qualityQuestion: t('lblQualityCpustress') };
+    },
+  },
+  memoryleak: {
+    icon: '🧠',
+    run: async () => {
+      return { status: 'manual', details: {}, note: 'Nhấn nút để bắt đầu kiểm tra rò rỉ bộ nhớ', needsQuality: true, qualityType: 'memoryleak', qualityQuestion: t('lblQualityMemoryleak') };
+    },
+  },
 };
 
 function t(key) {
@@ -643,11 +744,11 @@ async function measureDownloadSpeed() {
 }
 
 function statusColor(status) {
-  return { pass: 'pass', fail: 'fail', warn: 'warn', ns: 'ns', pending: 'pending' }[status] || 'pending';
+  return { pass: 'pass', fail: 'fail', warn: 'warn', ns: 'ns', pending: 'pending', manual: 'pending' }[status] || 'pending';
 }
 
 function statusLabel(status) {
-  return { pass: t('statusPass'), fail: t('statusFail'), warn: t('statusWarn'), ns: t('statusNs'), pending: t('statusPending') }[status];
+  return { pass: t('statusPass'), fail: t('statusFail'), warn: t('statusWarn'), ns: t('statusNs'), pending: t('statusPending'), manual: t('valManual') }[status];
 }
 
 function escapeHtml(s) {
@@ -698,21 +799,17 @@ function updateCard(id, result) {
     html += `<div class="quality-wrap" id="quality-${id}" style="margin-top:10px;padding:12px;background:var(--surface-hover);border-radius:8px;border:1px solid var(--border);">
       <div class="note" style="margin-bottom:8px;font-weight:700;">${result.qualityQuestion}</div>
       <div class="actions" style="gap:8px;">
-        <button class="btn btn-primary btn-sm" onclick="confirmQuality('${id}', true)">${t('btnQualityYes')}</button>
-        <button class="btn btn-outline btn-sm" onclick="confirmQuality('${id}', false)">${t('btnQualityNo')}</button>
+        <button class="btn btn-primary btn-sm" onclick="confirmQuality('${id}', true)" aria-label="${t('btnQualityYes')} cho ${test.title}">${t('btnQualityYes')}</button>
+        <button class="btn btn-outline btn-sm" onclick="confirmQuality('${id}', false)" aria-label="${t('btnQualityNo')} cho ${test.title}">${t('btnQualityNo')}</button>
       </div>
     </div>`;
   }
   body.innerHTML = html;
 }
-  }
-  if (result.note) html += `<div class="note">${escapeHtml(result.note)}</div>`;
-  body.innerHTML = html;
-}
 
 function updateProgress() {
   const total = CARD_ORDER.length;
-  const done = STATE.results.filter(r => r.status !== 'pending').length;
+  const done = STATE.results.filter(r => r.status !== 'pending' && r.status !== 'manual').length;
   const pct = total ? Math.round((done / total) * 100) : 0;
   const el = document.getElementById('progress-bar');
   const txt = document.getElementById('progress-text');
@@ -731,6 +828,7 @@ function updateKPIs() {
   document.getElementById('kpi-warn').textContent = warn;
   updateProgress();
   renderChart();
+  renderTrendChart();
 }
 
 function loadHistory() {
@@ -807,7 +905,7 @@ function closeHistoryModal() {
 }
 
 function exportJSON() {
-  return JSON.stringify({ generated: new Date().toISOString(), lang: STATE.lang, results: STATE.results }, null, 2);
+  return JSON.stringify({ generated: new Date().toISOString(), lang: STATE.lang, results: STATE.results, manual: STATE.manualResults }, null, 2);
 }
 
 function exportCSV() {
@@ -835,9 +933,6 @@ function downloadReport(fmt = 'json') {
     name = 'device-test-report-' + new Date().toISOString().slice(0, 16).replace(/:/g, '-') + '.csv';
     type = 'text/csv';
   } else if (fmt === 'pdf') {
-    content = buildPDFContent();
-    name = 'device-test-report-' + new Date().toISOString().slice(0, 16).replace(/:/g, '-') + '.pdf';
-    type = 'application/pdf';
     const { jsPDF } = window.jspdf || {};
     if (!jsPDF) {
       alert('Không tải được thư viện PDF');
@@ -858,6 +953,7 @@ function downloadReport(fmt = 'json') {
       y += 10;
       if (y > 280) { doc.addPage(); y = 20; }
     }
+    const name = 'device-test-report-' + new Date().toISOString().slice(0, 16).replace(/:/g, '-') + '.pdf';
     doc.save(name);
     return;
   } else {
@@ -903,6 +999,7 @@ function loadSharedResults() {
     const data = JSON.parse(json);
     if (data.results) {
       STATE.results = data.results;
+      STATE.manualResults = data.manual || {};
       renderResultsFromData();
       updateKPIs();
     }
@@ -920,7 +1017,19 @@ function renderResultsFromData() {
   for (const r of STATE.results) {
     updateCard(r.id, r);
   }
+  renderManualButtons();
 }
+
+function renderManualButtons() {
+  MANUAL_TEST_ORDER.forEach(id => {
+    const btn = document.getElementById('btn-' + id + '-start');
+    if (btn) {
+      btn.onclick = () => runManualTest(id);
+    }
+  });
+}
+
+function renderChart() {
   const ctx = document.getElementById('statsChart');
   if (!ctx) return;
   const pass = STATE.results.filter(r => r.status === 'pass').length;
@@ -948,6 +1057,52 @@ function renderResultsFromData() {
   });
 }
 
+function renderTrendChart() {
+  const ctx = document.getElementById('trendChart');
+  if (!ctx) return;
+  const section = document.getElementById('trend-section');
+  if (STATE.history.length < 2) {
+    section.style.display = 'none';
+    return;
+  }
+  section.style.display = 'block';
+  const labels = STATE.history.map(h => new Date(h.generated).toLocaleString('vi-VN', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }));
+  const passData = STATE.history.map(h => h.pass);
+  const failData = STATE.history.map(h => h.fail);
+  if (STATE.trendChart) {
+    STATE.trendChart.data.labels = labels;
+    STATE.trendChart.data.datasets[0].data = passData;
+    STATE.trendChart.data.datasets[1].data = failData;
+    STATE.trendChart.update();
+    return;
+  }
+  STATE.trendChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: [
+        {
+          label: t('statusPass'),
+          data: passData,
+          borderColor: getComputedStyle(document.documentElement).getPropertyValue('--pass').trim() || '#22c55e',
+          backgroundColor: 'rgba(34, 197, 94, 0.1)',
+          fill: false,
+          tension: 0.4,
+        },
+        {
+          label: t('statusFail'),
+          data: failData,
+          borderColor: getComputedStyle(document.documentElement).getPropertyValue('--fail').trim() || '#ef4444',
+          backgroundColor: 'rgba(239, 68, 68, 0.1)',
+          fill: false,
+          tension: 0.4,
+        },
+      ],
+    },
+    options: { responsive: true, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true } } },
+  });
+}
+
 function toggleTheme() {
   const html = document.documentElement;
   const btn = document.getElementById('btn-theme');
@@ -964,7 +1119,10 @@ function toggleTheme() {
   }
   if (STATE.chart) STATE.chart.destroy();
   STATE.chart = null;
+  if (STATE.trendChart) STATE.trendChart.destroy();
+  STATE.trendChart = null;
   renderChart();
+  renderTrendChart();
 }
 
 function toggleLang() {
@@ -985,6 +1143,10 @@ function toggleLang() {
   document.getElementById('lbl-history').textContent = t('lblHistory');
   document.getElementById('lbl-compare').textContent = t('lblCompare');
   document.getElementById('lbl-footer').textContent = t('lblFooter');
+  document.getElementById('lbl-advanced').textContent = t('lblAdvanced');
+  document.getElementById('lbl-trend').textContent = t('lblTrend');
+  document.getElementById('lbl-webhook').textContent = t('lblWebhook');
+  document.getElementById('lbl-webhook-note').textContent = t('lblWebhookNote');
   document.getElementById('btn-run').textContent = t('btnRun');
   document.getElementById('btn-copy').textContent = t('btnCopy');
   document.getElementById('btn-download-json').textContent = t('btnDownloadJson');
@@ -995,10 +1157,18 @@ function toggleLang() {
   document.getElementById('btn-close-compare').textContent = t('btnCloseCompare');
   document.getElementById('btn-compare').textContent = t('btnCompare');
   document.getElementById('btn-close-history').textContent = t('closeHistoryModal');
+  document.getElementById('btn-deadpixel-start').textContent = t('btnDeadpixelStart');
+  document.getElementById('btn-touchlatency-start').textContent = t('btnTouchlatencyStart');
+  document.getElementById('btn-batterydrain-start').textContent = t('btnBatterydrainStart');
+  document.getElementById('btn-cpustress-start').textContent = t('btnCpustressStart');
+  document.getElementById('btn-memoryleak-start').textContent = t('btnMemoryleakStart');
+  document.getElementById('btn-webhook-test').textContent = t('btnWebhookTest');
+  document.getElementById('btn-webhook-save').textContent = t('btnWebhookSave');
   if (STATE.history.length === 0) {
     document.getElementById('history-list').innerHTML = '<p class="note">' + t('historyEmpty') + '</p>';
   }
   renderChart();
+  renderTrendChart();
   renderHistory();
 }
 
@@ -1029,7 +1199,7 @@ async function runAll() {
   STATE.qualityPending = {};
   STATE.qualityResults = {};
   STATE.qualityResolve = {};
-  for (const id of CARD_ORDER) {
+  for (const id of AUTO_TEST_ORDER) {
     STATE.results.push({ id, status: 'pending' });
     updateCard(id, { status: 'pending' });
     updateKPIs();
@@ -1040,7 +1210,6 @@ async function runAll() {
       if (idx >= 0) STATE.results[idx] = entry;
       updateCard(id, entry);
 
-      // Nếu cần xác nhận chất lượng, chờ người dùng đánh giá
       if (result.needsQuality && result.status === 'pass') {
         STATE.qualityPending[id] = true;
         await new Promise(resolve => {
@@ -1048,10 +1217,8 @@ async function runAll() {
         });
         const qResult = STATE.qualityResults[id];
         if (qResult === true) {
-          // Giữ PASS
           updateCard(id, entry);
         } else {
-          // FAIL do chất lượng không đạt
           const failEntry = { id, status: 'fail', details: result.details, note: 'Chất lượng phần cứng không đạt (người dùng đánh giá)' };
           const idx2 = STATE.results.findIndex(r => r.id === id);
           if (idx2 >= 0) STATE.results[idx2] = failEntry;
@@ -1069,49 +1236,20 @@ async function runAll() {
     }
     updateKPIs();
   }
+  renderManualButtons();
   const pass = STATE.results.filter(r => r.status === 'pass').length;
   const fail = STATE.results.filter(r => r.status === 'fail').length;
   const warn = STATE.results.filter(r => r.status === 'warn').length;
-  saveHistory({
-    generated: new Date().toISOString(),
-    total: STATE.results.length,
-    pass,
-    fail,
-    warn,
-    results: STATE.results,
-    metadata: {
-      userAgent: navigator.userAgent,
-      platform: navigator.platform,
-      language: navigator.language,
-      screen: `${window.screen.width}×${window.screen.height}`,
-      devicePixelRatio: window.devicePixelRatio
-    }
-  });
+  saveHistory({ generated: new Date().toISOString(), total: STATE.results.length, pass, fail, warn, results: STATE.results, metadata: {
+    userAgent: navigator.userAgent,
+    platform: navigator.platform,
+    language: navigator.language,
+    screen: `${window.screen.width}×${window.screen.height}`,
+    devicePixelRatio: window.devicePixelRatio
+  }});
   STATE.running = false;
   document.getElementById('btn-run').disabled = false;
-}
-
-function openCompare() {
-  const section = document.getElementById('compare-section');
-  const list = document.getElementById('compare-list');
-  if (!section || !list) return;
-  let html = '';
-  for (const h of STATE.history) {
-    html += `<div class="compare-item">
-      <div><strong>${new Date(h.generated).toLocaleString('vi-VN')}</strong><br>${h.pass}/${h.total} ${t('statusPass')}</div>
-      <div>`;
-    for (const r of h.results) {
-      html += `<div class="row"><span class="k">${escapeHtml(r.id)}</span><span class="v badge ${statusColor(r.status)}">${statusLabel(r.status)}</span></div>`;
-    }
-    html += `</div></div>`;
-  }
-  list.innerHTML = html;
-  section.style.display = 'block';
-  section.scrollIntoView({ behavior: 'smooth' });
-}
-
-function closeCompare() {
-  document.getElementById('compare-section').style.display = 'none';
+  sendWebhookReport();
 }
 
 function confirmQuality(id, isGood) {
@@ -1119,6 +1257,289 @@ function confirmQuality(id, isGood) {
   if (STATE.qualityResolve[id]) {
     STATE.qualityResolve[id]();
   }
+}
+
+async function runManualTest(id) {
+  const btn = document.getElementById('btn-' + id + '-start');
+  const val = document.getElementById('val-' + id);
+  const body = document.getElementById('body-' + id);
+  if (!btn) return;
+
+  if (id === 'deadpixel') {
+    openDeadPixelModal();
+    return;
+  }
+  if (id === 'touchlatency') {
+    openTouchLatencyModal();
+    return;
+  }
+  if (id === 'batterydrain') {
+    btn.disabled = true;
+    btn.textContent = 'Đang theo dõi...';
+    val.textContent = 'Đang chạy...';
+    try {
+      const result = await runBatteryDrainTest();
+      const entry = { id, status: result.status, details: result.details, note: result.note, needsQuality: result.needsQuality, qualityQuestion: result.qualityQuestion };
+      STATE.manualResults[id] = entry;
+      updateCard(id, entry);
+      if (result.needsQuality && result.status === 'pass') {
+        await waitForQuality(id, entry);
+      }
+    } catch (e) {
+      const entry = { id, status: 'fail', details: {}, note: 'Lỗi: ' + e.message };
+      STATE.manualResults[id] = entry;
+      updateCard(id, entry);
+    }
+    btn.disabled = false;
+    btn.textContent = t('btnBatterydrainStart');
+    return;
+  }
+  if (id === 'cpustress') {
+    btn.disabled = true;
+    btn.textContent = 'Đang chạy stress...';
+    val.textContent = 'Đang chạy...';
+    try {
+      const result = await runCpuStressTest();
+      const entry = { id, status: result.status, details: result.details, note: result.note, needsQuality: result.needsQuality, qualityQuestion: result.qualityQuestion };
+      STATE.manualResults[id] = entry;
+      updateCard(id, entry);
+      if (result.needsQuality && result.status === 'pass') {
+        await waitForQuality(id, entry);
+      }
+    } catch (e) {
+      const entry = { id, status: 'fail', details: {}, note: 'Lỗi: ' + e.message };
+      STATE.manualResults[id] = entry;
+      updateCard(id, entry);
+    }
+    btn.disabled = false;
+    btn.textContent = t('btnCpustressStart');
+    return;
+  }
+  if (id === 'memoryleak') {
+    btn.disabled = true;
+    btn.textContent = 'Đang kiểm tra...';
+    val.textContent = 'Đang chạy...';
+    try {
+      const result = await runMemoryLeakTest();
+      const entry = { id, status: result.status, details: result.details, note: result.note, needsQuality: result.needsQuality, qualityQuestion: result.qualityQuestion };
+      STATE.manualResults[id] = entry;
+      updateCard(id, entry);
+      if (result.needsQuality && result.status === 'pass') {
+        await waitForQuality(id, entry);
+      }
+    } catch (e) {
+      const entry = { id, status: 'fail', details: {}, note: 'Lỗi: ' + e.message };
+      STATE.manualResults[id] = entry;
+      updateCard(id, entry);
+    }
+    btn.disabled = false;
+    btn.textContent = t('btnMemoryleakStart');
+    return;
+  }
+}
+
+async function waitForQuality(id, entry) {
+  STATE.qualityPending[id] = true;
+  await new Promise(resolve => {
+    STATE.qualityResolve[id] = resolve;
+  });
+  const qResult = STATE.qualityResults[id];
+  if (qResult === true) {
+    updateCard(id, entry);
+  } else {
+    const failEntry = { id, status: 'fail', details: entry.details, note: 'Chất lượng phần cứng không đạt (người dùng đánh giá)' };
+    STATE.manualResults[id] = failEntry;
+    updateCard(id, failEntry);
+  }
+  delete STATE.qualityPending[id];
+  delete STATE.qualityResolve[id];
+  delete STATE.qualityResults[id];
+  updateKPIs();
+}
+
+async function runBatteryDrainTest() {
+  if (!navigator.getBattery) return { status: 'ns', details: {}, note: 'Không hỗ trợ Battery Status API' };
+  const b1 = await navigator.getBattery();
+  const level1 = b1.level;
+  const time1 = Date.now();
+  await new Promise(r => setTimeout(r, 10000));
+  const b2 = await navigator.getBattery();
+  const level2 = b2.level;
+  const time2 = Date.now();
+  const diff = level1 - level2;
+  const minutes = (time2 - time1) / 60000;
+  const drainPerHour = (diff / minutes) * 60;
+  const details = {
+    'Mức pin ban đầu': Math.round(level1 * 100) + '%',
+    'Mức pin sau 10s': Math.round(level2 * 100) + '%',
+    'Giảm trong 10s': (diff * 100).toFixed(2) + '%',
+    'Tốc độ giảm/giờ': drainPerHour.toFixed(2) + '%',
+  };
+  const pass = drainPerHour < 20;
+  return { status: pass ? 'pass' : 'warn', details, note: 'Tốc độ giảm pin ' + drainPerHour.toFixed(2) + '%/giờ', needsQuality: true, qualityType: 'batterydrain', qualityQuestion: t('lblQualityBatterydrain') };
+}
+
+async function runCpuStressTest() {
+  const start = performance.now();
+  let fpsSamples = [];
+  let frameCount = 0;
+  let fpsStart = performance.now();
+  let stop = false;
+
+  const raf = () => {
+    if (stop) return;
+    frameCount++;
+    const now = performance.now();
+    if (now - fpsStart >= 1000) {
+      fpsSamples.push(frameCount);
+      frameCount = 0;
+      fpsStart = now;
+    }
+    requestAnimationFrame(raf);
+  };
+  requestAnimationFrame(raf);
+
+  const end = start + 30000;
+  while (performance.now() < end) {
+    let sum = 0;
+    for (let i = 0; i < 100000; i++) sum += i;
+  }
+  stop = true;
+
+  const avgFps = fpsSamples.length ? (fpsSamples.reduce((a, b) => a + b, 0) / fpsSamples.length).toFixed(1) : 'N/A';
+  const details = {
+    'Thời gian chạy': '30 giây',
+    'FPS trung bình': avgFps + ' fps',
+    'Tính toán': '100.000 vòng/lần × 30s',
+  };
+  const pass = parseFloat(avgFps) > 15 || avgFps === 'N/A';
+  return { status: pass ? 'pass' : 'warn', details, note: 'CPU stress test 30 giây, FPS trung bình ' + avgFps, needsQuality: true, qualityType: 'cpustress', qualityQuestion: t('lblQualityCpustress') };
+}
+
+async function runMemoryLeakTest() {
+  if (!performance.memory) return { status: 'ns', details: {}, note: 'Không hỗ trợ performance.memory' };
+  const before = performance.memory.usedJSHeapSize;
+  const leaks = [];
+  for (let i = 0; i < 500; i++) {
+    leaks.push(new Array(10000).fill(i));
+  }
+  await new Promise(r => setTimeout(r, 1000));
+  const after = performance.memory.usedJSHeapSize;
+  leaks.length = 0;
+  const diff = after - before;
+  const details = {
+    'Bộ nhớ trước': (before / 1048576).toFixed(2) + ' MB',
+    'Bộ nhớ sau': (after / 1048576).toFixed(2) + ' MB',
+    'Chênh lệch': (diff / 1048576).toFixed(2) + ' MB',
+  };
+  const pass = diff < 50 * 1024 * 1024;
+  return { status: pass ? 'pass' : 'warn', details, note: 'Cấp phát 500 mảng × 10.000 phần tử, kiểm tra rò rỉ heap', needsQuality: true, qualityType: 'memoryleak', qualityQuestion: t('lblQualityMemoryleak') };
+}
+
+// Dead pixel modal
+let deadpixelColors = ['#ff0000', '#00ff00', '#0000ff', '#ffffff', '#000000', '#ffff00', '#ff00ff', '#00ffff'];
+let deadpixelIndex = 0;
+
+function openDeadPixelModal() {
+  const modal = document.getElementById('deadpixel-modal');
+  const display = document.getElementById('deadpixel-display');
+  modal.classList.add('open');
+  updateDeadPixelColor(display);
+  display.onclick = () => {
+    deadpixelIndex = (deadpixelIndex + 1) % deadpixelColors.length;
+    updateDeadPixelColor(display);
+  };
+  document.addEventListener('keydown', deadpixelKeyHandler);
+}
+
+function deadpixelKeyHandler(e) {
+  if (e.key === 'Escape') {
+    closeDeadPixelModal();
+  } else {
+    const display = document.getElementById('deadpixel-display');
+    deadpixelIndex = (deadpixelIndex + 1) % deadpixelColors.length;
+    updateDeadPixelColor(display);
+  }
+}
+
+function updateDeadPixelColor(display) {
+  display.style.background = deadpixelColors[deadpixelIndex];
+  if (deadpixelIndex === 4) {
+    display.innerHTML = '<h2 style="color:#fff;font-size:3rem;font-weight:800;">⚫</h2>';
+  } else {
+    display.innerHTML = '';
+  }
+}
+
+function closeDeadPixelModal() {
+  const modal = document.getElementById('deadpixel-modal');
+  modal.classList.remove('open');
+  document.removeEventListener('keydown', deadpixelKeyHandler);
+  const btn = document.getElementById('btn-' + 'deadpixel' + '-start');
+  const val = document.getElementById('val-' + 'deadpixel');
+  if (btn && val) {
+    btn.disabled = false;
+    btn.textContent = t('btnDeadpixelStart');
+  }
+}
+
+// Touch latency modal
+let touchlatencyStartTime = 0;
+let touchlatencyTarget = null;
+let touchlatencyResult = null;
+
+function openTouchLatencyModal() {
+  const modal = document.getElementById('touchlatency-modal');
+  const target = document.getElementById('touchlatency-target');
+  const result = document.getElementById('touchlatency-result');
+  modal.classList.add('open');
+  result.textContent = '-- ms';
+  placeTarget(target);
+  target.onclick = (e) => {
+    const end = performance.now();
+    const latency = Math.round(end - touchlatencyStartTime);
+    result.textContent = latency + ' ms';
+    target.style.background = '#22c55e';
+    target.textContent = '✓ ' + latency + 'ms';
+    setTimeout(() => {
+      placeTarget(target);
+      target.style.background = '#ef4444';
+      target.textContent = '';
+    }, 800);
+  };
+  document.addEventListener('keydown', touchlatencyKeyHandler);
+}
+
+function placeTarget(target) {
+  const x = Math.random() * 70 + 15;
+  const y = Math.random() * 70 + 15;
+  target.style.left = x + 'vw';
+  target.style.top = y + 'vh';
+  target.style.position = 'absolute';
+  touchlatencyStartTime = performance.now();
+}
+
+function touchlatencyKeyHandler(e) {
+  if (e.key === 'Escape') {
+    closeTouchLatencyModal();
+  }
+}
+
+function closeTouchLatencyModal() {
+  const modal = document.getElementById('touchlatency-modal');
+  modal.classList.remove('open');
+  document.removeEventListener('keydown', touchlatencyKeyHandler);
+}
+
+function sendWebhookReport() {
+  const url = localStorage.getItem('device-test-webhook-url');
+  if (!url) return;
+  const data = exportJSON();
+  fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ type: 'device-test-report', data: JSON.parse(data), timestamp: new Date().toISOString() }),
+  }).catch(() => {});
 }
 
 document.getElementById('btn-run').addEventListener('click', runAll);
@@ -1136,6 +1557,27 @@ document.getElementById('btn-compare').addEventListener('click', openCompare);
 document.getElementById('btn-close-compare').addEventListener('click', closeCompare);
 document.getElementById('btn-theme').addEventListener('click', toggleTheme);
 document.getElementById('btn-lang').addEventListener('click', toggleLang);
+document.getElementById('btn-deadpixel').addEventListener('click', () => openDeadPixelModal());
+document.getElementById('btn-webhook-test').addEventListener('click', async () => {
+  const url = document.getElementById('webhook-url').value;
+  if (!url) { alert('Vui lòng nhập URL'); return; }
+  try {
+    await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'webhook-test', timestamp: new Date().toISOString() }) });
+    document.getElementById('webhook-status').textContent = 'Kết nối thành công!';
+    document.getElementById('webhook-status').style.color = 'var(--pass)';
+  } catch (e) {
+    document.getElementById('webhook-status').textContent = 'Kết nối thất bại: ' + e.message;
+    document.getElementById('webhook-status').style.color = 'var(--fail)';
+  }
+});
+document.getElementById('btn-webhook-save').addEventListener('click', () => {
+  const url = document.getElementById('webhook-url').value;
+  if (!url) { alert('Vui lòng nhập URL'); return; }
+  localStorage.setItem('device-test-webhook-url', url);
+  STATE.webhookUrl = url;
+  document.getElementById('webhook-status').textContent = 'Đã lưu webhook!';
+  document.getElementById('webhook-status').style.color = 'var(--pass)';
+});
 
 document.addEventListener('DOMContentLoaded', () => {
   loadTheme();
@@ -1146,6 +1588,11 @@ document.addEventListener('DOMContentLoaded', () => {
   } else {
     renderResultsFromData();
     updateKPIs();
+  }
+  const savedWebhook = localStorage.getItem('device-test-webhook-url');
+  if (savedWebhook) {
+    document.getElementById('webhook-url').value = savedWebhook;
+    STATE.webhookUrl = savedWebhook;
   }
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});

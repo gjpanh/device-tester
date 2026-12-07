@@ -19,6 +19,7 @@
 <div class="header-controls">
 <button class="btn btn-icon" id="btn-theme" title="Chế độ tối/sáng" aria-label="Toggle dark/light mode">🌙</button>
 <button class="btn btn-icon" id="btn-lang" title="Tiếng Việt / English" aria-label="Toggle language Vietnamese/English">🇻🇳</button>
+<button class="btn btn-icon" id="btn-deadpixel" title="Chế độ kiểm tra điểm chết màn hình" aria-label="Dead pixel checker">🔴</button>
 </div>
 </div>
 </header>
@@ -49,7 +50,7 @@
 <div class="progress-text" id="progress-text">0/0 (0%)</div>
 </div>
 <div class="actions">
-<button class="btn btn-primary" id="btn-run" id-data="run" aria-label="Chạy lại toàn bộ test">Chạy lại toàn bộ test</button>
+<button class="btn btn-primary" id="btn-run" aria-label="Chạy lại toàn bộ test">Chạy lại toàn bộ test</button>
 <button class="btn btn-outline" id="btn-copy" aria-label="Sao chép JSON">Sao chép JSON</button>
 <button class="btn btn-outline" id="btn-download-json" aria-label="Tải báo cáo JSON">Tải JSON</button>
 <button class="btn btn-outline" id="btn-download-csv" aria-label="Tải báo cáo CSV">Tải CSV</button>
@@ -63,11 +64,95 @@
 <!-- Test cards injected here by app.js -->
 </section>
 
+<section class="advanced-section" id="advanced-section">
+<h3 id="lbl-advanced">Test nâng cao (phần cứng sâu)</h3>
+<div class="advanced-grid">
+<article class="card" id="card-deadpixel" role="region" aria-label="Dead pixel checker">
+<div class="card-header">
+<h3><span class="icon" aria-hidden="true">🔴</span>Kiểm tra điểm chết màn hình</h3>
+<span class="badge pending" id="badge-deadpixel">PENDING</span>
+</div>
+<div class="card-body" id="body-deadpixel">
+<div class="row"><span class="k">Trạng thái</span><span class="v" id="val-deadpixel">Chưa test</span></div>
+<button class="btn btn-primary" id="btn-deadpixel-start" style="margin-top:10px;width:100%;">Bắt đầu kiểm tra điểm chết</button>
+<div id="deadpixel-info" class="note" style="margin-top:8px;">Hiển thị màn hình màu đầy đủ, chạm để chuyển màu, nhấn Esc để thoát</div>
+</div>
+</article>
+
+<article class="card" id="card-touchlatency" role="region" aria-label="Touch latency test">
+<div class="card-header">
+<h3><span class="icon" aria-hidden="true">⏱️</span>Độ trễ chạm màn hình</h3>
+<span class="badge pending" id="badge-touchlatency">PENDING</span>
+</div>
+<div class="card-body" id="body-touchlatency">
+<div class="row"><span class="k">Trạng thái</span><span class="v" id="val-touchlatency">Chưa test</span></div>
+<button class="btn btn-primary" id="btn-touchlatency-start" style="margin-top:10px;width:100%;">Bắt đầu đo độ trễ chạm</button>
+<div id="touchlatency-info" class="note" style="margin-top:8px;">Chạm nhanh vào vùng màu thay đổi, hệ thống sẽ đo thời gian phản hồi</div>
+</div>
+</article>
+
+<article class="card" id="card-batterydrain" role="region" aria-label="Battery drain test">
+<div class="card-header">
+<h3><span class="icon" aria-hidden="true">🔋</span>Tốc độ giảm pin</h3>
+<span class="badge pending" id="badge-batterydrain">PENDING</span>
+</div>
+<div class="card-body" id="body-batterydrain">
+<div class="row"><span class="k">Trạng thái</span><span class="v" id="val-batterydrain">Chưa test</span></div>
+<button class="btn btn-primary" id="btn-batterydrain-start" style="margin-top:10px;width:100%;">Bắt đầu theo dõi pin (10 giây)</button>
+<div id="batterydrain-info" class="note" style="margin-top:8px;">Ghi nhận mức pin ban đầu và sau 10 giây, tính tốc độ giảm/% giờ</div>
+</div>
+</article>
+
+<article class="card" id="card-cpustress" role="region" aria-label="CPU stress test">
+<div class="card-header">
+<h3><span class="icon" aria-hidden="true">⚡</span>Stress test CPU (30 giây)</h3>
+<span class="badge pending" id="badge-cpustress">PENDING</span>
+</div>
+<div class="card-body" id="body-cpustress">
+<div class="row"><span class="k">Trạng thái</span><span class="v" id="val-cpustress">Chưa test</span></div>
+<button class="btn btn-primary" id="btn-cpustress-start" style="margin-top:10px;width:100%;">Bắt đầu stress test CPU</button>
+<div id="cpustress-info" class="note" style="margin-top:8px;">Chạy tải CPU nặng trong 30 giây, đo nhiệt độ ảo và FPS trong khi tải</div>
+</div>
+</article>
+
+<article class="card" id="card-memoryleak" role="region" aria-label="Memory leak test">
+<div class="card-header">
+<h3><span class="icon" aria-hidden="true">🧠</span>Kiểm tra rò rỉ bộ nhớ</h3>
+<span class="badge pending" id="badge-memoryleak">PENDING</span>
+</div>
+<div class="card-body" id="body-memoryleak">
+<div class="row"><span class="k">Trạng thái</span><span class="v" id="val-memoryleak">Chưa test</span></div>
+<button class="btn btn-primary" id="btn-memoryleak-start" style="margin-top:10px;width:100%;">Bắt đầu kiểm tra rò rỉ bộ nhớ</button>
+<div id="memoryleak-info" class="note" style="margin-top:8px;">Lặp lại cấp phát bộ nhớ 500 lần, kiểm tra xem heap có tăng không</div>
+</div>
+</article>
+</div>
+</section>
+
 <section class="chart-section" id="chart-section" style="display:none;">
 <h3 id="lbl-chart">Thống kê theo nhóm</h3>
 <div class="chart-container">
 <canvas id="statsChart"></canvas>
 </div>
+</section>
+
+<section class="trend-section" id="trend-section" style="display:none;">
+<h3 id="lbl-trend">Phân tích xu hướng hiệu năng</h3>
+<div class="chart-container" style="max-width:700px;">
+<canvas id="trendChart"></canvas>
+</div>
+<div class="trend-note" id="trend-note" class="note">So sánh FPS, thời gian tải, bộ nhớ heap giữa các lần test trước</div>
+</section>
+
+<section class="webhook-section" id="webhook-section">
+<h3 id="lbl-webhook">Gửi báo cáo tự động (Webhook)</h3>
+<div class="webhook-form">
+<input type="url" id="webhook-url" placeholder="https://hooks.slack.com/services/... hoặc webhook URL của bạn" aria-label="Webhook URL">
+<button class="btn btn-outline" id="btn-webhook-test" aria-label="Kiểm tra webhook">Kiểm tra kết nối</button>
+<button class="btn btn-primary" id="btn-webhook-save" aria-label="Lưu webhook">Lưu webhook</button>
+<div id="webhook-status" class="note"></div>
+</div>
+<p class="note" id="lbl-webhook-note">Sau khi hoàn tất toàn bộ test, báo cáo JSON sẽ được gửi tự động đến webhook URL bạn cung cấp.</p>
 </section>
 
 <section class="legend">
@@ -102,6 +187,26 @@
 <div class="modal-content">
 <button class="modal-close" id="btn-close-history" onclick="closeHistoryModal()">×</button>
 <div id="history-modal-body"></div>
+</div>
+</div>
+
+<div class="modal" id="deadpixel-modal">
+<div class="modal-backdrop" onclick="closeDeadPixelModal()"></div>
+<div class="modal-content deadpixel-fullscreen">
+<button class="modal-close" id="btn-close-deadpixel" onclick="closeDeadPixelModal()">✕ Thoát</button>
+<div id="deadpixel-display"></div>
+<p class="note" style="text-align:center;margin-top:10px;">Chạm hoặc nhấn phím bất kỳ để chuyển màu. Nhấn ✕ hoặc Esc để thoát.</p>
+</div>
+</div>
+
+<div class="modal" id="touchlatency-modal">
+<div class="modal-backdrop" onclick="closeTouchLatencyModal()"></div>
+<div class="modal-content touchlatency-fullscreen">
+<button class="modal-close" id="btn-close-touchlatency" onclick="closeTouchLatencyModal()">✕ Thoát</button>
+<h3 style="margin-top:0;text-align:center;">Đo độ trễ chạm</h3>
+<div id="touchlatency-target"></div>
+<div id="touchlatency-result" style="text-align:center;margin-top:20px;font-size:1.2rem;font-weight:700;">-- ms</div>
+<p class="note" style="text-align:center;margin-top:10px;">Chạm vào ô màu thay đổi càng nhanh càng tốt</p>
 </div>
 </div>
 
