@@ -1211,22 +1211,8 @@ async function runAll() {
       updateCard(id, entry);
 
       if (result.needsQuality && result.status === 'pass') {
-        STATE.qualityPending[id] = true;
-        await new Promise(resolve => {
-          STATE.qualityResolve[id] = resolve;
-        });
-        const qResult = STATE.qualityResults[id];
-        if (qResult === true) {
-          updateCard(id, entry);
-        } else {
-          const failEntry = { id, status: 'fail', details: result.details, note: 'Chất lượng phần cứng không đạt (người dùng đánh giá)' };
-          const idx2 = STATE.results.findIndex(r => r.id === id);
-          if (idx2 >= 0) STATE.results[idx2] = failEntry;
-          updateCard(id, failEntry);
-        }
-        delete STATE.qualityPending[id];
-        delete STATE.qualityResolve[id];
-        delete STATE.qualityResults[id];
+        // Hiển thị nút xác nhận chất lượng, người dùng có thể nhấn lúc nào
+        // Không chặn luồng chạy test
       }
     } catch (e) {
       const entry = { id, status: 'fail', details: {}, note: 'Lỗi: ' + e.message };
@@ -1253,10 +1239,19 @@ async function runAll() {
 }
 
 function confirmQuality(id, isGood) {
-  STATE.qualityResults[id] = isGood;
-  if (STATE.qualityResolve[id]) {
-    STATE.qualityResolve[id]();
+  const entry = STATE.results.find(r => r.id === id);
+  if (!entry) return;
+  if (isGood) {
+    // Giữ PASS, cập nhật lại card
+    updateCard(id, entry);
+  } else {
+    // Đổi thành FAIL
+    const failEntry = { id, status: 'fail', details: entry.details, note: 'Chất lượng phần cứng không đạt (người dùng đánh giá)' };
+    const idx = STATE.results.findIndex(r => r.id === id);
+    if (idx >= 0) STATE.results[idx] = failEntry;
+    updateCard(id, failEntry);
   }
+  updateKPIs();
 }
 
 async function runManualTest(id) {
@@ -1282,9 +1277,6 @@ async function runManualTest(id) {
       const entry = { id, status: result.status, details: result.details, note: result.note, needsQuality: result.needsQuality, qualityQuestion: result.qualityQuestion };
       STATE.manualResults[id] = entry;
       updateCard(id, entry);
-      if (result.needsQuality && result.status === 'pass') {
-        await waitForQuality(id, entry);
-      }
     } catch (e) {
       const entry = { id, status: 'fail', details: {}, note: 'Lỗi: ' + e.message };
       STATE.manualResults[id] = entry;
@@ -1303,9 +1295,6 @@ async function runManualTest(id) {
       const entry = { id, status: result.status, details: result.details, note: result.note, needsQuality: result.needsQuality, qualityQuestion: result.qualityQuestion };
       STATE.manualResults[id] = entry;
       updateCard(id, entry);
-      if (result.needsQuality && result.status === 'pass') {
-        await waitForQuality(id, entry);
-      }
     } catch (e) {
       const entry = { id, status: 'fail', details: {}, note: 'Lỗi: ' + e.message };
       STATE.manualResults[id] = entry;
@@ -1324,9 +1313,6 @@ async function runManualTest(id) {
       const entry = { id, status: result.status, details: result.details, note: result.note, needsQuality: result.needsQuality, qualityQuestion: result.qualityQuestion };
       STATE.manualResults[id] = entry;
       updateCard(id, entry);
-      if (result.needsQuality && result.status === 'pass') {
-        await waitForQuality(id, entry);
-      }
     } catch (e) {
       const entry = { id, status: 'fail', details: {}, note: 'Lỗi: ' + e.message };
       STATE.manualResults[id] = entry;
@@ -1336,25 +1322,6 @@ async function runManualTest(id) {
     btn.textContent = t('btnMemoryleakStart');
     return;
   }
-}
-
-async function waitForQuality(id, entry) {
-  STATE.qualityPending[id] = true;
-  await new Promise(resolve => {
-    STATE.qualityResolve[id] = resolve;
-  });
-  const qResult = STATE.qualityResults[id];
-  if (qResult === true) {
-    updateCard(id, entry);
-  } else {
-    const failEntry = { id, status: 'fail', details: entry.details, note: 'Chất lượng phần cứng không đạt (người dùng đánh giá)' };
-    STATE.manualResults[id] = failEntry;
-    updateCard(id, failEntry);
-  }
-  delete STATE.qualityPending[id];
-  delete STATE.qualityResolve[id];
-  delete STATE.qualityResults[id];
-  updateKPIs();
 }
 
 async function runBatteryDrainTest() {
