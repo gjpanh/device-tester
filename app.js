@@ -1204,7 +1204,10 @@ async function runAll() {
     updateCard(id, { status: 'pending' });
     updateKPIs();
     try {
-      const result = await TESTS[id].run();
+      const result = await Promise.race([
+        TESTS[id].run(),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('Test timeout')), 10000))
+      ]);
       const entry = { id, status: result.status, details: result.details, note: result.note, needsQuality: result.needsQuality, qualityQuestion: result.qualityQuestion };
       const idx = STATE.results.findIndex(r => r.id === id);
       if (idx >= 0) STATE.results[idx] = entry;
